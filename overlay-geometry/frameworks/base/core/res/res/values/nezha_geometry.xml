@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- Exact OS3.0.307.0.WPACNXM /product/overlay/DevicesAndroidOverlay.apk:
+         SHA256 a73f3829f4cb59f78310d40f35ccc027e3faa08712739d038273c50cb94034f0.
+         Stock native-pixel dimensions, with no configuration qualifier. -->
+    <dimen name="rounded_corner_radius">170px</dimen>
+    <dimen name="rounded_corner_radius_top">170px</dimen>
+    <dimen name="rounded_corner_radius_bottom">170px</dimen>
+    <dimen name="status_bar_height_default">144px</dimen>
+    <dimen name="status_bar_height_portrait">144px</dimen>
+    <!-- Stock rectangular safe-area approximation; not a measured hole contour. -->
+    <string name="config_mainBuiltInDisplayCutout" translatable="false">M 0,0 H -34 V 144 H 34 V 0 H 0 Z</string>
+    <!-- Intentionally omit stock config_mainDisplayShape: its contour describes
+         1080x2400, while this device reports native 1200x2608. -->
+</resources>

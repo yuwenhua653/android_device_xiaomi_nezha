@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- UdfpsEnrollView uses this integer as extra native-pixel padding.
+         Captured sensor bounds are 148x148, centred at (596,1984).
+         Choose one sensor radius (74) as the surrounding visual margin:
+         progress diameter 148 + 2*74 = 296 instead of 148 + 2*280 = 708.
+         Sensor position, touch bounds and HAL radius are unchanged. -->
+    <integer name="config_udfpsEnrollProgressBar" translatable="false">74</integer>
+</resources>

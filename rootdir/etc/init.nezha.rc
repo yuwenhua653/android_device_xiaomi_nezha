@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+# Nodes and persistent directories present in stock307 init.mfp-daemon.aidl.rc.
+on boot
+    chown system system /dev/mifp_id
+    chmod 0660 /dev/mifp_id
+    chown system system /sys/class/touch/touch_dev/fod_press_status
+    chmod 0660 /sys/class/touch/touch_dev/fod_press_status
+
+on post-fs-data
+    mkdir /data/vendor/misc/mi_fp 0770 system system
+    mkdir /mnt/vendor/persist/mi_fp 0770 system system
+    mkdir /data/vendor/fpdata 0770 system system
+    mkdir /data/vendor/fpdump/qfs4008 0770 system system

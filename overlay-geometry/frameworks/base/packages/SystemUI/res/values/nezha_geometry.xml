@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- Exact OS3.0.307.0.WPACNXM /product/overlay/DevicesOverlay.apk:
+         SHA256 b46b8e61a6287232832445e5a74f0012b148c1928bed0916b2aa0b0f1aeb1c74.
+         Stock native-pixel dimensions, with no configuration qualifier. -->
+    <dimen name="rounded_corner_content_padding">100px</dimen>
+    <dimen name="status_bar_padding_top">38px</dimen>
+    <!-- Captured nezha HWC xdpi=419.25723 at native 1200x2608, scale=1.
+         Micrometres per pixel = 25400 / 419.25723 = 60.5833321.
+         This is physical pixel pitch, not the logical density of 480 dpi. -->
+    <item name="pixel_pitch" type="dimen" format="float">60.5833</item>
+</resources>

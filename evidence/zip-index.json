@@ -1,0 +1,138 @@
+[
+  {
+    "name": "android-info.txt",
+    "size": 20,
+    "compressed": 20,
+    "offset": 0,
+    "method": 0,
+    "crc": 3748028948
+  },
+  {
+    "name": "boot.img",
+    "size": 100663296,
+    "compressed": 16288401,
+    "offset": 66,
+    "method": 8,
+    "crc": 65791969
+  },
+  {
+    "name": "dtbo.img",
+    "size": 33554432,
+    "compressed": 165961,
+    "offset": 16288505,
+    "method": 8,
+    "crc": 3586251632
+  },
+  {
+    "name": "fastboot-info.txt",
+    "size": 341,
+    "compressed": 165,
+    "offset": 16454504,
+    "method": 8,
+    "crc": 3138295810
+  },
+  {
+    "name": "init_boot.img",
+    "size": 8388608,
+    "compressed": 2268963,
+    "offset": 16454716,
+    "method": 8,
+    "crc": 3689346936
+  },
+  {
+    "name": "odm.img",
+    "size": 6033106652,
+    "compressed": 4085387237,
+    "offset": 18723722,
+    "method": 8,
+    "crc": 3345403911
+  },
+  {
+    "name": "product.img",
+    "size": 891290072,
+    "compressed": 553502371,
+    "offset": 4104111016,
+    "method": 8,
+    "crc": 2582312689
+  },
+  {
+    "name": "recovery.img",
+    "size": 104857600,
+    "compressed": 16682027,
+    "offset": 4657613428,
+    "method": 8,
+    "crc": 1964982092
+  },
+  {
+    "name": "super_empty.img",
+    "size": 5288,
+    "compressed": 392,
+    "offset": 4674295497,
+    "method": 8,
+    "crc": 1055529376
+  },
+  {
+    "name": "system.img",
+    "size": 962572676,
+    "compressed": 539149882,
+    "offset": 4674295934,
+    "method": 8,
+    "crc": 925158317
+  },
+  {
+    "name": "system_dlkm.img",
+    "size": 14528512,
+    "compressed": 7246366,
+    "offset": 5213445856,
+    "method": 8,
+    "crc": 1295409915
+  },
+  {
+    "name": "system_ext.img",
+    "size": 665051452,
+    "compressed": 279544774,
+    "offset": 5220692267,
+    "method": 8,
+    "crc": 210607286
+  },
+  {
+    "name": "vbmeta.img",
+    "size": 65536,
+    "compressed": 2802,
+    "offset": 5500237085,
+    "method": 8,
+    "crc": 372035446
+  },
+  {
+    "name": "vbmeta_system.img",
+    "size": 65536,
+    "compressed": 2439,
+    "offset": 5500239927,
+    "method": 8,
+    "crc": 3688434891
+  },
+  {
+    "name": "vendor.img",
+    "size": 1620058704,
+    "compressed": 739900019,
+    "offset": 5500242413,
+    "method": 8,
+    "crc": 2717319496
+  },
+  {
+    "name": "vendor_boot.img",
+    "size": 100663296,
+    "compressed": 16669524,
+    "offset": 6240142472,
+    "method": 8,
+    "crc": 233450308
+  },
+  {
+    "name": "vendor_dlkm.img",
+    "size": 129327104,
+    "compressed": 39523432,
+    "offset": 6256812041,
+    "method": 8,
+    "crc": 1534291207
+  }
+]

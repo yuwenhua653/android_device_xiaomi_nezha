@@ -1,0 +1,356 @@
+{
+  "source": "User-supplied Xiaomi OTA OS3.0.307.0.WPACNXM",
+  "archive_size": 10152915960,
+  "download_method": "Selective HTTP ranges; not a full ZIP download",
+  "block_size": 4096,
+  "partitions": [
+    {
+      "name": "abl",
+      "image_size": 335872,
+      "sha256_in_manifest": "7bd4e88e3722752999d9d60ecb17a3fbb3d2d2f810da83be375df1f18010feaa",
+      "compressed_operation_bytes": 266976
+    },
+    {
+      "name": "aop",
+      "image_size": 389120,
+      "sha256_in_manifest": "d0225b9153010a6a751dc0c02ed54b0ad6fbeb297d7c6e792949595abef74ad1",
+      "compressed_operation_bytes": 104024
+    },
+    {
+      "name": "aop_config",
+      "image_size": 28672,
+      "sha256_in_manifest": "a02bc0783f77fd67924013fe5588c49f155a897d218c4e973d4c7533989104f5",
+      "compressed_operation_bytes": 3836
+    },
+    {
+      "name": "bluetooth",
+      "image_size": 8388608,
+      "sha256_in_manifest": "746d91f0c4d921c11939ef284a7e98acc9f7d48807668b370099cd41bf8e8d9d",
+      "compressed_operation_bytes": 327836
+    },
+    {
+      "name": "boot",
+      "image_size": 100663296,
+      "sha256_in_manifest": "d6896af9efee7c84e67e293ec3700da5755607c9a77762f64a052e9a0616dcee",
+      "compressed_operation_bytes": 11692742
+    },
+    {
+      "name": "countrycode",
+      "image_size": 1048576,
+      "sha256_in_manifest": "d8379c8c5707ea8478823e8f335deba73b6e57949194958864ccad714bce3c90",
+      "compressed_operation_bytes": 269
+    },
+    {
+      "name": "cpucp",
+      "image_size": 425984,
+      "sha256_in_manifest": "62c2f533817341604c782367e3d6ba762cf7909f024d1747382a66aaa229f269",
+      "compressed_operation_bytes": 121180
+    },
+    {
+      "name": "cpucp_dtb",
+      "image_size": 16384,
+      "sha256_in_manifest": "6ae66df23d5cd2655017e3b2258b44a25be298eb0a29221612e8c3faa6207655",
+      "compressed_operation_bytes": 1744
+    },
+    {
+      "name": "dcp",
+      "image_size": 8388608,
+      "sha256_in_manifest": "325e602baee734f20113a473e33698a53d7ccc2fa994ccf5008b2246f8d56d27",
+      "compressed_operation_bytes": 252444
+    },
+    {
+      "name": "devcfg",
+      "image_size": 61440,
+      "sha256_in_manifest": "13bf82d23fc14ab184524de15a3954ff93cdd2b3e3804195ac89cb062f998bf5",
+      "compressed_operation_bytes": 17244
+    },
+    {
+      "name": "dsp",
+      "image_size": 77594624,
+      "sha256_in_manifest": "259aa9af9a5f82d86c26d17e0752b0168a942dc0e45119ab87e76588d48a529f",
+      "compressed_operation_bytes": 25740284
+    },
+    {
+      "name": "dtbo",
+      "image_size": 23068672,
+      "sha256_in_manifest": "fefa3ce94c08bbf1fbe586e1edc56fe054d4f5e58f87ae93d29ce5c4829ca355",
+      "compressed_operation_bytes": 74765
+    },
+    {
+      "name": "featenabler",
+      "image_size": 106496,
+      "sha256_in_manifest": "888d9313438b4f021647584e0b24dff48115f7f76d06d014fdc61bd838bd9bbb",
+      "compressed_operation_bytes": 30788
+    },
+    {
+      "name": "hyp",
+      "image_size": 1523712,
+      "sha256_in_manifest": "e85a67193266217b75b5a43ff3e2dec5b165964cf0fa6566ba439e4166fdb0c9",
+      "compressed_operation_bytes": 516872
+    },
+    {
+      "name": "hyp_ac_config",
+      "image_size": 77824,
+      "sha256_in_manifest": "55e29c48b644c85cd7e4ccc84956276e4bb73b1aa45053b2dcbf1e36fda9648a",
+      "compressed_operation_bytes": 8032
+    },
+    {
+      "name": "idmanager",
+      "image_size": 69632,
+      "sha256_in_manifest": "91308e0fb6e8554c3b2e69953fbda53adb36d06099cf35e529cb5d72e6704e75",
+      "compressed_operation_bytes": 20588
+    },
+    {
+      "name": "imagefv",
+      "image_size": 6299648,
+      "sha256_in_manifest": "7aa5423bd8fc4b2200f7127dcd7918aeb6e6fb0909ac3d61f5482975548198a6",
+      "compressed_operation_bytes": 587112
+    },
+    {
+      "name": "init_boot",
+      "image_size": 8388608,
+      "sha256_in_manifest": "ed1c447128f0fb321f81298a597444443f703036ccacd6df73b3804cee65cdc2",
+      "compressed_operation_bytes": 2219067
+    },
+    {
+      "name": "keymaster",
+      "image_size": 3145728,
+      "sha256_in_manifest": "ffb914a7c197d59ca3cc1637df49177879896bfeacfab6a9ee58b910cc25bd24",
+      "compressed_operation_bytes": 893148
+    },
+    {
+      "name": "mi_ext",
+      "image_size": 110878720,
+      "sha256_in_manifest": "62f6f5b6d47cf4243a49512e1f9b4e4f5c37a3e4f0e57d66d0ec21853508a060",
+      "compressed_operation_bytes": 110512972
+    },
+    {
+      "name": "modem",
+      "image_size": 167772160,
+      "sha256_in_manifest": "553eab4ba56e12644effe83abe5fdc6118dbf9e33ea3b3765b8d0153daab39f8",
+      "compressed_operation_bytes": 50960912
+    },
+    {
+      "name": "modemfirmware",
+      "image_size": 174010368,
+      "sha256_in_manifest": "28a29577acc85b00859738370fa090946c5cd7b6e3319c6280c580aabf2c5c68",
+      "compressed_operation_bytes": 106936496
+    },
+    {
+      "name": "multiimgqti",
+      "image_size": 12288,
+      "sha256_in_manifest": "be72a774274a42d1a6ce04f85bc752f3081e90c0fbdeb32fee1d4d11c777f374",
+      "compressed_operation_bytes": 1764
+    },
+    {
+      "name": "odm",
+      "image_size": 4767580160,
+      "sha256_in_manifest": "1fa11f25d83ba405f48e914962a66d4bceb0928f36908243fb90e8a5563ff38d",
+      "compressed_operation_bytes": 3829245934
+    },
+    {
+      "name": "pdp",
+      "image_size": 323584,
+      "sha256_in_manifest": "fab4784c7b1957b6a834aa417be6cc4f2a8602ff549f93153efac9849a45e3e7",
+      "compressed_operation_bytes": 89948
+    },
+    {
+      "name": "pdp_cdb",
+      "image_size": 12288,
+      "sha256_in_manifest": "d38cb72e9ec0afce1feeeead132f6e5b6a2afab3ad912ee3036363f7dbec4097",
+      "compressed_operation_bytes": 1692
+    },
+    {
+      "name": "product",
+      "image_size": 4934877184,
+      "sha256_in_manifest": "d4ae79648a757f8c0c6a8f3e3121a7100d79211f18d60bf3cd492f67c4e3f643",
+      "compressed_operation_bytes": 4100558366
+    },
+    {
+      "name": "pvmfw",
+      "image_size": 1048576,
+      "sha256_in_manifest": "9feec3076881c72f3b65f4c55e64f2ff50a4a1f5c91bac27c96a4310a93b8e8a",
+      "compressed_operation_bytes": 265992
+    },
+    {
+      "name": "qtvm_dtbo",
+      "image_size": 5242880,
+      "sha256_in_manifest": "fe3647c96f3f7fda2162a0edfff23983be314412c8dfccaa369f8f46b928b641",
+      "compressed_operation_bytes": 36526
+    },
+    {
+      "name": "qupfw",
+      "image_size": 69632,
+      "sha256_in_manifest": "818ccba987d1f7771290c17c67fd2e3e1d05badd08d1e8f14120ac3da075036b",
+      "compressed_operation_bytes": 19048
+    },
+    {
+      "name": "recovery",
+      "image_size": 104857600,
+      "sha256_in_manifest": "7242bff20247cff49be509026bff913bbefc95f158a6b7b0f5f06c40a21176a5",
+      "compressed_operation_bytes": 26411875
+    },
+    {
+      "name": "secretkeeper",
+      "image_size": 1056768,
+      "sha256_in_manifest": "89e3f63d0dc845ff6bcffd500cc12631bee85f489cb61eaa44ee4b69a48e73f0",
+      "compressed_operation_bytes": 347840
+    },
+    {
+      "name": "shrm",
+      "image_size": 184320,
+      "sha256_in_manifest": "69835e27cb8ed23880bc3700aaf7c6a93cafc801797408799deb92ad239377e9",
+      "compressed_operation_bytes": 91888
+    },
+    {
+      "name": "soccp",
+      "image_size": 8388608,
+      "sha256_in_manifest": "c02d1ed04d5fb9ea043c753ad06a40e5590d20935925e4713756b2cb326c18bc",
+      "compressed_operation_bytes": 678368
+    },
+    {
+      "name": "soccp_dcd",
+      "image_size": 16384,
+      "sha256_in_manifest": "65018e23ae55e6597088e5f8ca23a105291197e2b8c2e55d631c1ca625ea0672",
+      "compressed_operation_bytes": 3704
+    },
+    {
+      "name": "soccp_debug",
+      "image_size": 73728,
+      "sha256_in_manifest": "5fae6627d642bb0e91fe7f666efb08cf5cf34f6b84e8370ede7043fbf2d63b00",
+      "compressed_operation_bytes": 14740
+    },
+    {
+      "name": "spuservice",
+      "image_size": 94208,
+      "sha256_in_manifest": "1d5ebf85e128ec88eca8d7cbde541792e3e8e87d395ad8f9ec40fe028c894b00",
+      "compressed_operation_bytes": 25200
+    },
+    {
+      "name": "system",
+      "image_size": 911761408,
+      "sha256_in_manifest": "5849bdd58a13d2a11692572899273c0dfe41051f8301680c722496930fbb3cc0",
+      "compressed_operation_bytes": 672366795
+    },
+    {
+      "name": "system_dlkm",
+      "image_size": 16912384,
+      "sha256_in_manifest": "72deceeca63bd2fb7e89c43cc0fa0be1f8b913a96b87fcb35de988d8378d7709",
+      "compressed_operation_bytes": 13645140
+    },
+    {
+      "name": "system_ext",
+      "image_size": 705232896,
+      "sha256_in_manifest": "a48bdae163ca2d26a9c0d8ddacd0b68e440e442b47a6b38cfcd4ae4eb7d44249",
+      "compressed_operation_bytes": 496741053
+    },
+    {
+      "name": "tme_config",
+      "image_size": 45056,
+      "sha256_in_manifest": "2c68d8716ec32298d477a05528326814957908e2f3171a3cc37fdb9a29eb927e",
+      "compressed_operation_bytes": 7988
+    },
+    {
+      "name": "tme_fw",
+      "image_size": 204800,
+      "sha256_in_manifest": "b9f9d0256763671c32e7c4dd0e050baf912759eac7e7961efeca8371c851ee8f",
+      "compressed_operation_bytes": 90468
+    },
+    {
+      "name": "tme_seq_patch",
+      "image_size": 8192,
+      "sha256_in_manifest": "35d85544a793890932c877a5da14c63a6a539223c9929e00055318fe03063b9b",
+      "compressed_operation_bytes": 760
+    },
+    {
+      "name": "tz",
+      "image_size": 4214784,
+      "sha256_in_manifest": "4560f3710cac4e711a5c7a96259f7675af3ca21bd5e3ce00b2079024ddc12f3e",
+      "compressed_operation_bytes": 1135500
+    },
+    {
+      "name": "tz_ac_config",
+      "image_size": 65536,
+      "sha256_in_manifest": "571853548fc4f31972d784b54914fed0bd46254d82ba813132336543d8713fb5",
+      "compressed_operation_bytes": 10180
+    },
+    {
+      "name": "tz_qti_config",
+      "image_size": 139264,
+      "sha256_in_manifest": "8f6e4dded8b0ccf8ac2dc76a8803f740addde1ff01e0f8f5afbc1d45caa68f9d",
+      "compressed_operation_bytes": 14496
+    },
+    {
+      "name": "uefi",
+      "image_size": 2797568,
+      "sha256_in_manifest": "076c93e8c285356296a33358526533b58c1c43855e88d0d364e2d5e786863761",
+      "compressed_operation_bytes": 1457300
+    },
+    {
+      "name": "uefisecapp",
+      "image_size": 204800,
+      "sha256_in_manifest": "ec25faf72a843fbec6cff72604884bd59fe049740aa0cb8ef5f74955a232e37c",
+      "compressed_operation_bytes": 54016
+    },
+    {
+      "name": "vbmeta",
+      "image_size": 12288,
+      "sha256_in_manifest": "4ea75d3899b70a6b85dfa66f0e8fb1a33485329b9c01d1574e3e6bcdcf08a625",
+      "compressed_operation_bytes": 2808
+    },
+    {
+      "name": "vbmeta_system",
+      "image_size": 4096,
+      "sha256_in_manifest": "2e6cffab7f8caa64bc3a474a21a8cca0c14fed6d412afe7d80a482b8e33a0c94",
+      "compressed_operation_bytes": 2272
+    },
+    {
+      "name": "vendor",
+      "image_size": 959488000,
+      "sha256_in_manifest": "07d798b71899ab3d398b67f90d0c0908edfae01bae7f701d95d8e01b8d7e9293",
+      "compressed_operation_bytes": 640725867
+    },
+    {
+      "name": "vendor_boot",
+      "image_size": 100663296,
+      "sha256_in_manifest": "0e58b5ebafd4427afa56f0207de4330a00a4286c677ef0cd980ec9e669cd88e5",
+      "compressed_operation_bytes": 13559324
+    },
+    {
+      "name": "vendor_dlkm",
+      "image_size": 54124544,
+      "sha256_in_manifest": "b7919eb39e29f755d416def7a2903b56faeeb5ee176366642553e29dab441def",
+      "compressed_operation_bytes": 34619180
+    },
+    {
+      "name": "vm-bootsys",
+      "image_size": 34603008,
+      "sha256_in_manifest": "3258178035d6422ec1df0e90f8e10e0f1d50a70b72d858162ec5ef98585b76fc",
+      "compressed_operation_bytes": 8287503
+    },
+    {
+      "name": "xbl",
+      "image_size": 1171456,
+      "sha256_in_manifest": "ff1f683e51c2075e95550e37e141dfa6f6927f2b08f68281a496cf690d060e0c",
+      "compressed_operation_bytes": 380452
+    },
+    {
+      "name": "xbl_ac_config",
+      "image_size": 45056,
+      "sha256_in_manifest": "cb3d99ad99282de359f8c0f75402258a76f707e3619595e0a6122dff140ac9bb",
+      "compressed_operation_bytes": 7516
+    },
+    {
+      "name": "xbl_config",
+      "image_size": 389120,
+      "sha256_in_manifest": "3b3a0ef801099e62a0969def12f58f6aa8d26bf21c07710f7710568169fe1ffa",
+      "compressed_operation_bytes": 39480
+    },
+    {
+      "name": "xbl_ramdump",
+      "image_size": 933888,
+      "sha256_in_manifest": "6c17fe0cbf3953187212988822a4544931997e6c82ac3375bc9cb37e68e9bc4a",
+      "compressed_operation_bytes": 308436
+    }
+  ]
+}

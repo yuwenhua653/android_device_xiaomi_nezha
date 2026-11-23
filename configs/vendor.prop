@@ -1,0 +1,13 @@
+# Xiaomi 17 Ultra stock307 fingerprint properties.
+persist.vendor.fingerprint.type=udfps
+# Initial UI geometry: center/radius derived from stock icon rectangle
+# (522,1910)+(148,148). This is NOT a measured sensor calibration.
+# Recheck against the native panel resolution and actual enrollment UI.
+persist.vendor.fingerprint.sensor_location=596|1984|74
+ro.hardware.fp.fod.touch.ctl.version=2.0
+ro.hardware.fp.fod=true
+ro.hardware.fp.fod.c=true
+persist.vendor.sys.fp.fod.location.X_Y=522,1910
+persist.vendor.sys.fp.fod.size.width_height=148,148
+persist.vendor.sys.fp.fod.us.target=509,1936,690,2135
+persist.vendor.sys.fp.fod.delay.fingerdown.ms=20

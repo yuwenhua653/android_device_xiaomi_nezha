@@ -1,0 +1,10 @@
+ota-property-files=payload_metadata.bin:5070:368200,payload.bin:5070:10152907217,payload_properties.txt:10152912345:157,apex_info.pb:2548:1320,care_map.pb:3915:1088,metadata:69:727,metadata.pb:864:1636                          
+ota-required-cache=0
+ota-streaming-property-files=payload.bin:5070:10152907217,payload_properties.txt:10152912345:157,apex_info.pb:2548:1320,care_map.pb:3915:1088,metadata:69:727,metadata.pb:864:1636                            
+ota-type=AB
+post-build=Xiaomi/nezha/nezha:16/BP2A.250605.031.A3/16OS3.1.260514.221906302.QCPECN.S:user/release-keys
+post-build-incremental=16OS3.1.260514.221906302.QCPECN.S
+post-sdk-level=36
+post-security-patch-level=2026-05-01
+post-timestamp=1778773181
+pre-device=nezha

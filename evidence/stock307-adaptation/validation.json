@@ -1,0 +1,25 @@
+{
+  "source_path_counts": {
+    "nezha": 2954,
+    "sm8850-common": 1714
+  },
+  "fingerprint_HMI_exports": {
+    "qcom_us": true,
+    "goodix_us2": true
+  },
+  "generated_metadata_modules": {
+    "nezha": {
+      "count": 938,
+      "duplicates": []
+    },
+    "sm8850-common": {
+      "count": 1177,
+      "duplicates": []
+    }
+  },
+  "errors": [],
+  "android_build_tested": false,
+  "hardware_cpp_compiled": false,
+  "runtime_tested": false,
+  "note": "Metadata generator used read-only links to unpatched stock files; does not validate blob fixups, linker symbols, VINTF or SELinux."
+}

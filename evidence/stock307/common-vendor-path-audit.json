@@ -1,0 +1,11 @@
+{
+  "common_commit": "8c56273ba731f8052839be485f6372ae424b0a46",
+  "scope": "Only vendor/ entries; path existence, not ELF compatibility",
+  "common_vendor_paths": 1474,
+  "missing_in_stock_vendor": [
+    "vendor/etc/init/init.vendor.ins.rc",
+    "vendor/etc/vintf/manifest/Manifest_IListenSoundModel.xml",
+    "vendor/etc/vintf/manifest/Manifest_IPALEventNotifier.xml",
+    "vendor/etc/vintf/manifest/qasr_vintf.xml"
+  ]
+}

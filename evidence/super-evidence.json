@@ -1,0 +1,80 @@
+{
+  "partitions": [
+    {
+      "name": "odm_a",
+      "attributes": 1
+    },
+    {
+      "name": "odm_b",
+      "attributes": 1
+    },
+    {
+      "name": "product_a",
+      "attributes": 1
+    },
+    {
+      "name": "product_b",
+      "attributes": 1
+    },
+    {
+      "name": "system_a",
+      "attributes": 1
+    },
+    {
+      "name": "system_b",
+      "attributes": 1
+    },
+    {
+      "name": "system_dlkm_a",
+      "attributes": 1
+    },
+    {
+      "name": "system_dlkm_b",
+      "attributes": 1
+    },
+    {
+      "name": "system_ext_a",
+      "attributes": 1
+    },
+    {
+      "name": "system_ext_b",
+      "attributes": 1
+    },
+    {
+      "name": "vendor_a",
+      "attributes": 1
+    },
+    {
+      "name": "vendor_b",
+      "attributes": 1
+    },
+    {
+      "name": "vendor_dlkm_a",
+      "attributes": 1
+    },
+    {
+      "name": "vendor_dlkm_b",
+      "attributes": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "default",
+      "maximum_size": 0
+    },
+    {
+      "name": "qti_dynamic_partitions_a",
+      "maximum_size": 15296626688
+    },
+    {
+      "name": "qti_dynamic_partitions_b",
+      "maximum_size": 15296626688
+    }
+  ],
+  "block_devices": [
+    {
+      "name": "super",
+      "size": 15300820992
+    }
+  ]
+}

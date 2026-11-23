@@ -1,0 +1,12 @@
+{
+  "vendor_dlkm.img": "c75eaba9ff4bb7c8cadb36f576ffaba7376e3b525c5fc9276b5bd9199f73724b",
+  "super_empty.img": "0a2138273472c892799fe5b233f83bc3f04a14c9fcc8f3f2dcc0f0f25e1847fc",
+  "dtbo.img": "9e081069fbc8ca4d8829fc10402371d923945ca7f40ae706ea4536f5c125995d",
+  "system_dlkm.img": "8c84d9128b61a14b2c70361e2a91c0a5bc7cb7f7c878e16fc47cd0bbcdf8d460",
+  "boot.img": "5d3643c7bdf9e1b0fea94fc07a5fdaac5c7b252d0b79c8815b700ba746cd7a1f",
+  "init_boot.img": "e418f1d00f45aa3017fa47bad2025c0c1326798f287c87a69f66319e7ff4ddea",
+  "vbmeta_system.img": "4e122c03350c46c4de708d5f36ad77f5075b3f115979b991b0469fb7398854d2",
+  "vendor_boot.img": "72c3feed088b3f69052cc1d2c0443f924b98aef5c405442dbeaedb9694d84a5b",
+  "vbmeta.img": "f7e0a4b9e7d1b1f65ddb658384f73eb28ba400a301eb268e9ce9cf4a8df05701",
+  "vendor.img": "b2175204ecaff7dc581ba816358b69279649d83ff8bd6698651e24e580aa7b76"
+}

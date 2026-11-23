@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- Stock307 MCX rejects the JPEG_R snapshot sink for Aperture.
+         Keep regular JPEG, RAW and video formats unchanged. -->
+    <bool name="config_enablePhotoJpegUltraHdr">false</bool>
+</resources>

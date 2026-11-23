@@ -1,0 +1,26 @@
+{
+  "vendor_ramdisk": {
+    "count": 430,
+    "loads": [
+      "modules.load",
+      "modules.load.recovery"
+    ],
+    "top_dirs": []
+  },
+  "vendor_dlkm": {
+    "count": 381,
+    "loads": [
+      "modules.load"
+    ],
+    "top_dirs": []
+  },
+  "system_dlkm": {
+    "count": 103,
+    "loads": [
+      "6.12.23-android16-5-g75e9b1c7ae7c-abogki463945075-4k/modules.load"
+    ],
+    "top_dirs": [
+      "6.12.23-android16-5-g75e9b1c7ae7c-abogki463945075-4k"
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "target": "Evolution X cnb / nezha / stock307",
+  "input_manifest_sha256": "c6bfdc3b1a50dca9b2d0012bd2a941e325a64fde6354368c3beadc35cecc8160",
+  "projects": {
+    "hardware/xiaomi": {
+      "name": "Evolution-X-Devices/hardware_xiaomi",
+      "path": "hardware/xiaomi",
+      "revision": "530376eb9a03cd332c6e0d1f7c13766218f72595",
+      "upstream": "cnb",
+      "dest-branch": "cnb",
+      "groups": "local::myron"
+    },
+    "device/xiaomi/myron": {
+      "name": "K90PM-Development/android_device_xiaomi_myron",
+      "path": "device/xiaomi/myron",
+      "revision": "ea62443904616a1201ab1ed7d138f1d324674193",
+      "upstream": "evolution-cnb",
+      "dest-branch": "evolution-cnb",
+      "groups": "local::myron"
+    },
+    "device/xiaomi/sm8850-common": {
+      "name": "K90PM-Development/android_device_xiaomi_sm8850-common",
+      "path": "device/xiaomi/sm8850-common",
+      "revision": "8c56273ba731f8052839be485f6372ae424b0a46",
+      "upstream": "evolution-cnb",
+      "dest-branch": "evolution-cnb",
+      "groups": "local::myron"
+    },
+    "kernel/xiaomi/myron-prebuilt": {
+      "name": "K90PM-Development/android_kernel_xiaomi_myron-prebuilt",
+      "path": "kernel/xiaomi/myron-prebuilt",
+      "revision": "9999f765b53876bf7a013a4fde5221153ad570fc",
+      "upstream": "main",
+      "dest-branch": "main",
+      "groups": "local::myron"
+    },
+    "tools/extract-utils": {
+      "name": "LineageOS/android_tools_extract-utils",
+      "path": "tools/extract-utils",
+      "revision": "ff6589c6b0a4a00c592e98940e9e6b6a50c76569",
+      "upstream": "refs/heads/lineage-24.0",
+      "dest-branch": "refs/heads/lineage-24.0"
+    },
+    "build/make": {
+      "name": "build",
+      "path": "build/make",
+      "remote": "evo",
+      "revision": "6679a38d17a35ec25f8f747ed8eedc1ac8f23d83",
+      "upstream": "refs/heads/cnb",
+      "dest-branch": "refs/heads/cnb",
+      "groups": "pdk,sysui-studio"
+    },
+    "build/soong": {
+      "name": "build_soong",
+      "path": "build/soong",
+      "remote": "evo",
+      "revision": "ce8adbbbafd7376385a1fbcb5176563907e8010f",
+      "upstream": "refs/heads/cnb",
+      "dest-branch": "refs/heads/cnb",
+      "groups": "pdk,tradefed"
+    },
+    "vendor/lineage": {
+      "name": "vendor_evolution",
+      "path": "vendor/lineage",
+      "remote": "evo",
+      "revision": "b36ee93beb6de5dc2fdb8a074608233102070b53",
+      "upstream": "refs/heads/cnb",
+      "dest-branch": "refs/heads/cnb"
+    }
+  },
+  "kernel_prebuilt": {
+    "url": "https://github.com/yuwenhua653/android_kernel_xiaomi_nezha-prebuilt",
+    "branch": "stock307",
+    "commit": "8e0c21732132b3a6b773636ad257e57f70358dc0"
+  },
+  "headers_candidate": {
+    "repository": "K90PM-Development/android_kernel_xiaomi_myron-prebuilt",
+    "commit": "9999f765b53876bf7a013a4fde5221153ad570fc",
+    "tree": "eaab8be1de8ba8b43a4fd0e31792ea147e614e95",
+    "path": "kernel-headers",
+    "abi_verified_for_nezha": false
+  }
+}

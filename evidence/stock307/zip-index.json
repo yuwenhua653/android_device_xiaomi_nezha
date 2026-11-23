@@ -1,0 +1,58 @@
+[
+  {
+    "name": "META-INF/com/android/metadata",
+    "size": 727,
+    "compressed": 727,
+    "offset": 0,
+    "method": 0,
+    "crc": 3140009090
+  },
+  {
+    "name": "META-INF/com/android/metadata.pb",
+    "size": 1636,
+    "compressed": 1636,
+    "offset": 796,
+    "method": 0,
+    "crc": 1340051756
+  },
+  {
+    "name": "apex_info.pb",
+    "size": 1320,
+    "compressed": 1320,
+    "offset": 2500,
+    "method": 0,
+    "crc": 2519038631
+  },
+  {
+    "name": "care_map.pb",
+    "size": 1088,
+    "compressed": 1088,
+    "offset": 3868,
+    "method": 0,
+    "crc": 743878156
+  },
+  {
+    "name": "payload.bin",
+    "size": 10152907217,
+    "compressed": 10152907217,
+    "offset": 5003,
+    "method": 0,
+    "crc": 355005770
+  },
+  {
+    "name": "payload_properties.txt",
+    "size": 157,
+    "compressed": 157,
+    "offset": 10152912287,
+    "method": 0,
+    "crc": 3107802815
+  },
+  {
+    "name": "META-INF/com/android/otacert",
+    "size": 1594,
+    "compressed": 1077,
+    "offset": 10152912502,
+    "method": 8,
+    "crc": 226284317
+  }
+]

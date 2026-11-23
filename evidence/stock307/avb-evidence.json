@@ -1,0 +1,86 @@
+{
+  "boot": {
+    "properties": {
+      "com.android.build.boot.os_version": "16",
+      "com.android.build.boot.fingerprint": "Xiaomi/nezha/nezha:16/BQ2A.250705.001-BP2A.250605.031.A3/OS3.0.307.0.WPACNXM:user/release-keys",
+      "com.android.build.boot.security_patch": "2026-02-01"
+    },
+    "chains": [],
+    "flags": 0
+  },
+  "init_boot": {
+    "properties": {
+      "com.android.build.init_boot.os_version": "16",
+      "com.android.build.init_boot.fingerprint": "Xiaomi/nezha/nezha:16/BQ2A.250705.001-BP2A.250605.031.A3/OS3.0.307.0.WPACNXM:user/release-keys",
+      "com.android.build.init_boot.security_patch": "2026-02-01"
+    },
+    "chains": [],
+    "flags": 0
+  },
+  "vendor_boot": {
+    "properties": {
+      "com.android.build.vendor_boot.fingerprint": "Xiaomi/nezha/nezha:16/BQ2A.250705.001-BP2A.250605.031.A3/OS3.0.307.0.WPACNXM:user/release-keys"
+    },
+    "chains": [],
+    "flags": 0
+  },
+  "dtbo": {
+    "properties": {
+      "com.android.build.dtbo.fingerprint": "Xiaomi/nezha/nezha:16/BQ2A.250705.001-BP2A.250605.031.A3/OS3.0.307.0.WPACNXM:user/release-keys"
+    },
+    "chains": [],
+    "flags": 0
+  },
+  "vbmeta": {
+    "properties": {
+      "com.android.build.dtbo.fingerprint": "Xiaomi/nezha/nezha:16/BQ2A.250705.001-BP2A.250605.031.A3/OS3.0.307.0.WPACNXM:user/release-keys",
+      "com.android.build.init_boot.os_version": "16",
+      "com.android.build.init_boot.fingerprint": "Xiaomi/nezha/nezha:16/BQ2A.250705.001-BP2A.250605.031.A3/OS3.0.307.0.WPACNXM:user/release-keys",
+      "com.android.build.init_boot.security_patch": "2026-02-01",
+      "com.android.build.mi_ext.os_version": "16",
+      "com.android.build.mi_ext.fingerprint": "Xiaomi/nezha/mi_ext:16/BP2A.250605.031.A3/OS3.0.307.0.WPACNXM:user/release-keys",
+      "com.android.build.mi_ext.security_patch": "2026-05-01",
+      "com.android.build.odm.os_version": "16",
+      "com.android.build.odm.fingerprint": "Xiaomi/nezha/nezha:16/BQ2A.250705.001-BP2A.250605.031.A3/OS3.0.307.0.WPACNXM:user/release-keys",
+      "com.android.build.pvmfw.fingerprint": "Xiaomi/nezha/miproduct:16/BP2A.250605.031.A3/OS3.0.307.0.WPACNXM:user/release-keys",
+      "com.android.build.system_dlkm.os_version": "16",
+      "com.android.build.system_dlkm.fingerprint": "Xiaomi/nezha/nezha:16/BQ2A.250705.001-BP2A.250605.031.A3/OS3.0.307.0.WPACNXM:user/release-keys",
+      "com.android.build.vendor.os_version": "16",
+      "com.android.build.vendor.fingerprint": "Xiaomi/mivendor/mivendor:16/BQ2A.250705.001-BP2A.250605.031.A3/OS3.0.307.0.WPACNXM:user/release-keys",
+      "com.android.build.vendor.security_patch": "2026-02-01",
+      "com.android.build.vendor_boot.fingerprint": "Xiaomi/nezha/nezha:16/BQ2A.250705.001-BP2A.250605.031.A3/OS3.0.307.0.WPACNXM:user/release-keys",
+      "com.android.build.vendor_dlkm.os_version": "16",
+      "com.android.build.vendor_dlkm.fingerprint": "Xiaomi/nezha/nezha:16/BQ2A.250705.001-BP2A.250605.031.A3/OS3.0.307.0.WPACNXM:user/release-keys"
+    },
+    "chains": [
+      {
+        "partition": "boot",
+        "rollback_index_location": 3
+      },
+      {
+        "partition": "recovery",
+        "rollback_index_location": 1
+      },
+      {
+        "partition": "vbmeta_system",
+        "rollback_index_location": 2
+      }
+    ],
+    "flags": 0
+  },
+  "vbmeta_system": {
+    "properties": {
+      "com.android.build.product.os_version": "16",
+      "com.android.build.product.fingerprint": "Xiaomi/nezha/miproduct:16/BP2A.250605.031.A3/OS3.0.307.0.WPACNXM:user/release-keys",
+      "com.android.build.product.security_patch": "2026-05-01",
+      "com.android.build.system.os_version": "16",
+      "com.android.build.system.fingerprint": "Xiaomi/missi/missi:16/BP2A.250605.031.A3/16OS3.1.260514.221906302.QCPECN.S:user/release-keys",
+      "com.android.build.system.security_patch": "2026-05-01",
+      "com.android.build.system_ext.os_version": "16",
+      "com.android.build.system_ext.fingerprint": "Xiaomi/missi/missi:16/BP2A.250605.031.A3/16OS3.1.260514.221906302.QCPECN.S:user/release-keys",
+      "com.android.build.system_ext.security_patch": "2026-05-01"
+    },
+    "chains": [],
+    "flags": 0
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "name": "qti_dynamic_partitions",
+    "size": 15290335232,
+    "partitions": [
+      "odm",
+      "product",
+      "system",
+      "system_dlkm",
+      "system_ext",
+      "vendor",
+      "vendor_dlkm",
+      "mi_ext"
+    ]
+  }
+]

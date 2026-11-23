@@ -1,0 +1,56 @@
+[
+  {
+    "file": "android.hardware.bluetooth.audio-provider.nezha.rc",
+    "sha256": "35fdd8802c933e41fae2ba05f7ef78052ff960feaa871de5310e9132d360a324",
+    "service_lines": [
+      "service vendor.bluetooth_audio_provider /vendor/bin/hw/android.hardware.bluetooth.audio-provider.nezha"
+    ],
+    "source": "supplied LOS vendor image, not stock"
+  },
+  {
+    "file": "android.hardware.lights-service.nezha.rc",
+    "sha256": "f5ceaf01b090e1faf5b8af2e83f60616a9527846c80eaba3bb0b0aba8df2f484",
+    "service_lines": [
+      "service vendor.light-nezha /vendor/bin/hw/android.hardware.lights-service.nezha"
+    ],
+    "source": "supplied LOS vendor image, not stock"
+  },
+  {
+    "file": "init.nezha.bootdiag.rc",
+    "sha256": "c29f5017e231d817521612224d6b11a984ce8fc6059b8adf6c2d5a7144d1b008",
+    "service_lines": [
+      "service nezha_bootdiag /system/bin/sh /vendor/bin/nezha_bootdiag"
+    ],
+    "source": "supplied LOS vendor image, not stock"
+  },
+  {
+    "file": "init.nezha.camera_session.rc",
+    "sha256": "7a128976c38e67d5701a4b630fb227048ed6091f8f4512f93c4f66d59dd052b8",
+    "service_lines": [
+      "service nezha_camera_asf_watch /vendor/bin/nezha_camera_asf_bind watch"
+    ],
+    "source": "supplied LOS vendor image, not stock"
+  },
+  {
+    "file": "init.nezha.remoteproc.rc",
+    "sha256": "156781fc54867b5f4d1087f226eaec35d654ca2459805e99de6b016b7aba60bf",
+    "service_lines": [
+      "service nezha_boot_remoteproc /vendor/bin/nezha_boot_remoteproc"
+    ],
+    "source": "supplied LOS vendor image, not stock"
+  },
+  {
+    "file": "nezha_selinux_fixups.rc",
+    "sha256": "4b5a381e459859feb164afdd0ed3d1317ed3133c3a17a579f350e3c097488e87",
+    "service_lines": [],
+    "source": "supplied LOS vendor image, not stock"
+  },
+  {
+    "file": "zzz.nezha.cdsprpcd.rc",
+    "sha256": "a1194680b1278ba416eab9128700b9568bc32531ab21b622c21fb36e696de856",
+    "service_lines": [
+      "service vendor.cdsprpcd /vendor/bin/cdsprpcd rootpd cdsp"
+    ],
+    "source": "supplied LOS vendor image, not stock"
+  }
+]

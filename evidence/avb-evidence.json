@@ -1,0 +1,132 @@
+{
+  "vbmeta": {
+    "flags": 3,
+    "descriptors": [
+      {
+        "tag": 4,
+        "partition": "boot",
+        "rollback_index_location": 4
+      },
+      {
+        "tag": 4,
+        "partition": "dtbo",
+        "rollback_index_location": 3
+      },
+      {
+        "tag": 4,
+        "partition": "recovery",
+        "rollback_index_location": 1
+      },
+      {
+        "tag": 4,
+        "partition": "vbmeta_system",
+        "rollback_index_location": 2
+      },
+      {
+        "tag": 4,
+        "partition": "vendor_boot",
+        "rollback_index_location": 5
+      },
+      {
+        "tag": 0
+      },
+      {
+        "tag": 0
+      },
+      {
+        "tag": 0
+      },
+      {
+        "tag": 0
+      },
+      {
+        "tag": 0
+      },
+      {
+        "tag": 0
+      },
+      {
+        "tag": 0
+      },
+      {
+        "tag": 0
+      },
+      {
+        "tag": 0
+      },
+      {
+        "tag": 0
+      },
+      {
+        "tag": 0
+      },
+      {
+        "tag": 0
+      },
+      {
+        "tag": 2,
+        "partition": "init_boot"
+      },
+      {
+        "tag": 1,
+        "partition": "odm"
+      },
+      {
+        "tag": 1,
+        "partition": "system_dlkm"
+      },
+      {
+        "tag": 1,
+        "partition": "vendor"
+      },
+      {
+        "tag": 1,
+        "partition": "vendor_dlkm"
+      }
+    ]
+  },
+  "vbmeta_system": {
+    "flags": 0,
+    "descriptors": [
+      {
+        "tag": 0
+      },
+      {
+        "tag": 0
+      },
+      {
+        "tag": 0
+      },
+      {
+        "tag": 0
+      },
+      {
+        "tag": 0
+      },
+      {
+        "tag": 0
+      },
+      {
+        "tag": 0
+      },
+      {
+        "tag": 0
+      },
+      {
+        "tag": 0
+      },
+      {
+        "tag": 1,
+        "partition": "product"
+      },
+      {
+        "tag": 1,
+        "partition": "system"
+      },
+      {
+        "tag": 1,
+        "partition": "system_ext"
+      }
+    ]
+  }
+}

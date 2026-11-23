@@ -1,0 +1,10 @@
+{
+  "boot.img": "d6896af9efee7c84e67e293ec3700da5755607c9a77762f64a052e9a0616dcee",
+  "dtbo.img": "fefa3ce94c08bbf1fbe586e1edc56fe054d4f5e58f87ae93d29ce5c4829ca355",
+  "init_boot.img": "ed1c447128f0fb321f81298a597444443f703036ccacd6df73b3804cee65cdc2",
+  "system_dlkm.img": "72deceeca63bd2fb7e89c43cc0fa0be1f8b913a96b87fcb35de988d8378d7709",
+  "vbmeta.img": "4ea75d3899b70a6b85dfa66f0e8fb1a33485329b9c01d1574e3e6bcdcf08a625",
+  "vbmeta_system.img": "2e6cffab7f8caa64bc3a474a21a8cca0c14fed6d412afe7d80a482b8e33a0c94",
+  "vendor_boot.img": "0e58b5ebafd4427afa56f0207de4330a00a4286c677ef0cd980ec9e669cd88e5",
+  "vendor_dlkm.img": "b7919eb39e29f755d416def7a2903b56faeeb5ee176366642553e29dab441def"
+}

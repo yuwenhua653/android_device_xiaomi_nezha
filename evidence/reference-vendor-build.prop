@@ -1,0 +1,394 @@
+####################################
+# from generate-common-build-props
+# These properties identify this partition image.
+####################################
+ro.product.vendor.brand=Xiaomi
+ro.product.vendor.device=nezha
+ro.product.vendor.manufacturer=Xiaomi
+ro.product.vendor.model=25128PNA1C
+ro.product.vendor.name=nezha
+ro.vendor.product.cpu.abilist=arm64-v8a
+ro.vendor.product.cpu.abilist32=
+ro.vendor.product.cpu.abilist64=arm64-v8a
+ro.vendor.build.date=Wed Sep 16 23:15:15 CEST 2026
+ro.vendor.build.date.utc=1789593315
+ro.vendor.build.fingerprint=Xiaomi/nezha/nezha:16/BP2A.250605.031.A3/OS3.0.307.0.WPACNXM:user/release-keys
+ro.vendor.build.id=CP2A.260605.016
+ro.vendor.build.uuid=j3xCjklCiL0SecIyx3w-75s515bwk7J8cApDEeyb4CA
+ro.vendor.build.tags=test-keys
+ro.vendor.build.type=user
+ro.vendor.build.version.incremental=1789593315
+ro.vendor.build.version.release=17
+ro.vendor.build.version.release_or_codename=17
+ro.vendor.build.version.sdk=37
+ro.vendor.build.version.sdk_full=37.0
+####################################
+# from device/xiaomi/sm8850-common/configs/properties/vendor.prop
+####################################
+# Vendor common properties for Xiaomi SM8850 devices.
+drm.service.enabled=true
+graphics.gpu.profiler.support=true
+media.c2.hal.selection=aidl
+ro.media.xml_variant.codecs=_canoe_v2_vendor
+ro.media.xml_variant.codecs_performance=_canoe_v2_vendor
+ro.media.xml_variant.profiles=_canoe_v2
+debug.stagefright.c2inputsurface=-1
+debug.stagefright.ccodec=4
+debug.c2.use_dmabufheaps=1
+media.stagefright.enable-aac=true
+media.stagefright.enable-fma2dp=true
+media.stagefright.enable-http=true
+media.stagefright.enable-player=true
+media.stagefright.enable-qcp=true
+media.stagefright.enable-scan=true
+media.stagefright.thumbnail.prefer_hw_codecs=true
+persist.vendor.fingerprint.type=udfps
+persist.vendor.qfp=true
+ro.hardware.egl=adreno
+ro.hardware.keystore_desede=true
+ro.hardware.vulkan=adreno
+ro.mediaserver.64b.enable=true
+ro.opengles.version=196610
+vendor.media.omx=0
+# Xiaomi display stack
+# Under-OLED sensor calibration range; not the framework's panel brightness limit.
+ro.vendor.sensor.maxbrightness=8191
+ro.vendor.soft_backlight.enable=false
+ro.vendor.hbm_backlight.enable=true
+sys.displayfeature.entry.enable=true
+persist.vendor.dc_backlight.threshold=0
+ro.vendor.mi_sf.skip_refresh_rate_by_brightness=346,16383:90,120
+vendor.display.enable_brightness_drm_prop=1
+# Radio / Wi-Fi
+persist.vendor.cne.feature=1
+persist.radio.multisim.config=dsds
+wifi.interface=wlan0
+####################################
+# from device/xiaomi/nezha/configs/properties/vendor.prop
+####################################
+# Camera
+ro.camera.disableHeicUltraHDR=true
+ro.camerax.extensions.enabled=true
+# Stock graphics / media HAL properties
+debug.graphics.game_default_frame_rate.disabled=1
+debug.egl.hw=0
+debug.renderengine.backend=skiagl
+debug.stagefright.omx_default_rank=0
+ro.gfx.driver.1=com.qualcomm.qti.gpudrivers.canoe.api36
+ro.vendor.displayfeature.dump=true
+vendor.audio.feature.dmabuf.cma.memory.enable=false
+vendor.display.comp_mask=0
+vendor.display.disable_3d_adaptive_tm=1
+vendor.display.disable_excl_rect=0
+vendor.display.disable_excl_rect_partial_fb=1
+vendor.display.disable_fp16_support=1
+vendor.display.disable_hw_recovery_dump=1
+vendor.display.disable_offline_rotator=1
+vendor.display.disable_query_luts=1
+vendor.display.disable_scaler=0
+vendor.display.disable_sdr_histogram=1
+vendor.display.enable_async_powermode=0
+vendor.display.enable_async_vds_creation=1
+vendor.display.enable_client_control_cwb_refresh=0
+vendor.display.enable_display_extensions=1
+vendor.display.enable_dpps_dynamic_fps=1
+vendor.display.enable_early_wakeup=1
+vendor.display.enable_hdr10_gpu_target=1
+vendor.display.enable_optimize_refresh=0
+vendor.display.enable_rc_support=1
+vendor.display.enable_rounded_corner=1
+vendor.display.use_smooth_motion=0
+vendor.display.vds_allow_hwc=1
+vendor.gralloc.disable_ubwc=0
+vendor.gralloc.enable_logs=0
+vendor.gralloc.use_dma_buf_heaps=1
+vendor.gralloc.enable_snapalloc=1
+# BEGIN generated 17 Ultra stock prop additions
+# Aurora/Neoteric-backed 17 Ultra stock properties
+# Audio
+persist.vendor.audio.auto.scenario=true
+persist.vendor.audio.effectimplenter=dolby
+persist.vendor.audio.misound.disable=true
+persist.vendor.audio.spatializer.enable=false
+ro.audio.flinger_standbytime_ms=2000
+ro.audio.monitorRotation=true
+ro.audio.spatializer_enabled=true
+ro.vendor.audio.dolby.dax.support=true
+ro.vendor.audio.dolby.dax.version=DAX3_3.14.0.0_r1
+ro.vendor.audio.dolby.surround.enable=true
+ro.vendor.audio.dolby.vision.support=true
+ro.vendor.audio.dualadc.support=true
+ro.vendor.audio.feature.fade=true
+ro.vendor.audio.feature.spatial=5
+ro.vendor.audio.gain.support=true
+ro.vendor.audio.game.mode=true
+ro.vendor.audio.misound.bluetooth.enable=true
+ro.vendor.audio.multi.channel=true
+ro.vendor.audio.multichannel.5point1=false
+ro.vendor.audio.multichannel.5point1.headset=true
+ro.vendor.audio.multiroute=true
+ro.vendor.audio.sfx.earadj=true
+ro.vendor.audio.sfx.scenario=true
+ro.vendor.audio.sos=true
+ro.vendor.audio.soundfx.type=mi
+ro.vendor.audio.soundfx.usb=true
+ro.vendor.audio.spatializer.support.speaker=true
+ro.vendor.audio.spk.stereo=true
+ro.vendor.audio.support.sound.id=true
+ro.vendor.audio.surround.headphone.only=true
+ro.vendor.audio.voice.change.support=true
+ro.vendor.audio.voice.change.version=2
+ro.vendor.audio.voice.change.youme.support=true
+vendor.audio.adm.buffering.ms=3
+vendor.audio.c2.preferred=true
+vendor.audio.compress_capture.aac=true
+vendor.audio.compress_capture.enabled=true
+vendor.audio.dolby.control.support=true
+vendor.audio.feature.a2dp_offload.enable=true
+vendor.audio.feature.audiozoom.enable=false
+vendor.audio.feature.battery_listener.enable=true
+vendor.audio.feature.hfp.enable=true
+vendor.audio.feature.kpi_optimize.enable=true
+vendor.audio.flac.sw.decoder.24bit=true
+vendor.audio.hal.output.suspend.supported=true
+vendor.audio.hdr.record.enable=false
+vendor.audio.hw.aac.encoder=false
+vendor.audio.offload.buffer.size.kb=32
+vendor.audio.offload.multiple.enabled=false
+vendor.audio.offload.track.enable=true
+vendor.audio.spkcal.copy.inhal=true
+vendor.audio.ull_record_period_multiplier=2
+vendor.audio.use.sw.alac.decoder=true
+vendor.audio.use.sw.ape.decoder=true
+vendor.audio.use.sw.mpegh.decoder=true
+vendor.audio.volume.headset.gain.depcal=true
+vendor.qc2audio.per_frame.flac.dec.enabled=true
+vendor.qc2audio.suspend.enabled=true
+# Bluetooth
+bluetooth.profile.bap.broadcast.assist.enabled=true
+bluetooth.profile.bap.broadcast.source.enabled=true
+bluetooth.profile.bap.unicast.client.enabled=true
+bluetooth.profile.ccp.server.enabled=true
+bluetooth.profile.csip.set_coordinator.enabled=true
+bluetooth.profile.hap.client.enabled=true
+bluetooth.profile.mcp.server.enabled=true
+bluetooth.profile.vcp.controller.enabled=true
+persist.bluetooth.a2dp_offload.cap=sbc-aac-aptx-aptxhd-ldac-lhdc-mihc
+persist.bluetooth.a2dp_offload.disabled=false
+persist.vendor.bt.a2dp_offload_cap=sbc-aptx-aptxtws-aptxhd-aac-ldac-lhdc-mihc
+persist.vendor.bt.aac_frm_ctl.enabled=true
+persist.vendor.bt.aac_vbr_frm_ctl.enabled=true
+persist.vendor.qcom.bluetooth.aac_vbr_ctl.enabled=true
+persist.vendor.qcom.bluetooth.aptxadaptiver2_1_support=true
+persist.vendor.qcom.bluetooth.dualmode_transport_support=true
+persist.vendor.qcom.bluetooth.lossless_aptx_adaptive_le.enabled=true
+ro.bluetooth.a2dp_offload.supported=true
+# Data/Network
+persist.vendor.dpm.vndr.feature=1
+# Haptics
+ro.vendor.mm.vibrator.sys_path=/sys/class/qcom-haptics
+# Other
+aaudio.hw_burst_min_usec=2000
+aaudio.mmap_exclusive_policy=2
+aaudio.mmap_policy=2
+debug.sf.auto_latch_unsignaled=1
+debug.sf.disable_client_composition_cache=1
+debug.sf.early.app.duration=13666666
+debug.sf.early.sf.duration=10500000
+debug.sf.earlyGl.app.duration=13666666
+debug.sf.earlyGl.sf.duration=10500000
+debug.sf.enable_advanced_sf_phase_offset=1
+debug.sf.enable_gl_backpressure=1
+debug.sf.hw=0
+debug.sf.latch_unsignaled=0
+debug.sf.late.app.duration=13666666
+debug.sf.late.sf.duration=10500000
+debug.sf.predict_hwc_composition_strategy=0
+debug.sf.treat_170m_as_sRGB=1
+debug.sf.use_phase_offsets_as_durations=1
+persist.backup.ntpServer=0.pool.ntp.org
+persist.sys.fflag.override.settings_bluetooth_hearing_aid=true
+persist.sys.fuse.passthrough.enable=true
+persist.sys.sf.color_mode=0
+persist.sys.sf.color_saturation=1.0
+persist.vendor.qcomsysd.enabled=1
+persist.vendor.sensors.enable.mag_filter=true
+ro.crypto.metadata_init_delete_all_keys.enabled=true
+ro.surface_flinger.clear_slots_with_set_layer_buffer=false
+ro.surface_flinger.force_hwc_copy_for_virtual_displays=true
+ro.surface_flinger.has_HDR_display=true
+ro.surface_flinger.has_wide_color_display=true
+ro.surface_flinger.max_frame_buffer_acquired_buffers=3
+ro.surface_flinger.max_virtual_display_dimension=4096
+ro.surface_flinger.protected_contents=true
+ro.surface_flinger.set_touch_timer_ms=200
+ro.surface_flinger.supports_background_blur=1
+ro.surface_flinger.use_color_management=true
+ro.surface_flinger.use_content_detection_for_refresh_rate=true
+ro.surface_flinger.wcg_composition_dataspace=143261696
+ro.vendor.beluga.c=0x4800
+ro.vendor.beluga.p=0x3
+ro.vendor.beluga.s=0x900
+ro.vendor.beluga.t=0x240
+vendor.audio_hal.period_size=192
+# Platform/Perf
+ro.soc.manufacturer=QTI
+# Radio/Telephony
+persist.vendor.radio.apm_sim_not_pwdn=1
+persist.vendor.radio.custom_ecc=1
+persist.vendor.radio.enableadvancedscan=true
+persist.vendor.radio.procedure_bytes=SKIP
+persist.vendor.radio.sib16_support=1
+persist.vendor.rcs.singlereg.feature=2
+# Secure/Qti
+ro.vendor.qspm.enable=true
+vendor.gatekeeper.disable_spu=true
+vendor.gatekeeper.is_security_level_spu=1
+vendor.wv.oemcrypto.debug.enable_hlos_data_path=true
+# Usb
+sys.usb.mtp.batchcancel=1
+vendor.usb.controller=a600000.dwc3
+vendor.usb.diag.func.name=ffs
+vendor.usb.dpl.inst.name=dpl
+vendor.usb.qdss.inst.name=qdss_sw
+vendor.usb.rmnet.func.name=gsi
+vendor.usb.rmnet.inst.name=rmnet
+vendor.usb.rndis.func.name=gsi
+vendor.usb.use_ffs_mtp=1
+# Wifi
+wifi.aware.interface=wifi-aware0
+# Additional 17 Ultra stock hardware/HAL properties
+# Audio
+persist.vendor.audio.power.save.enable=false
+ro.audio.stereo_spatialization_enabled=true
+ro.audio.usecase_validator_enabled=true
+ro.vendor.audio.activity.monitor=true
+ro.vendor.audio.ear.scan.support=true
+ro.vendor.audio.enable.cid=true
+ro.vendor.audio.extendtonecallendedlength=true
+ro.vendor.audio.fweffect=true
+ro.vendor.audio.remotesubmix.support_multichannel=true
+vendor.audio.hal.aidl.enabled=true
+vendor.audio.hdr.spf.record.enable=false
+vendor.audio.useXiaomiSpatializer=true
+# Battery/Charging
+persist.vendor.batteryantiaging=1
+# Bluetooth
+bluetooth.core.le_audio.codec_extension_aidl.enabled=false
+bluetooth.profile.asha.central.enabled=true
+persist.bluetooth.leaudio_offload.disabled=false
+persist.vendor.qcom.bluetooth.a2dp_offload_codec_extensibility=false
+persist.vendor.qcom.bluetooth.fmd_config_info=80:0C:60:90:0F:00:00:14:01
+persist.vendor.qcom.bluetooth.fmd_header=8:02:01:06:18:16:AA:FE:40
+persist.vendor.qcom.bluetooth.vsc_enabled=false
+persist.vendor.qti.btadvaudio.target.support.xpan=true
+ro.vendor.bluetooth.btconfigstore=false
+ro.vendor.qcom.bluetooth.nl_xdump.supported=true
+# Data/Network
+persist.vendor.data.mutualex.mode=wifipreferred
+# Graphics/Media
+vendor.c2pa.service_start=1
+vendor.c2pa_listener.service.enabled=false
+vendor.c2pa_listener.service_start=1
+# Platform/Perf
+ro.vendor.board.family=f-canoe
+ro.vendor.extension_library=libqti-perfd-client.so
+ro.vendor.perf-hal.ver=3.0
+ro.vendor.perf.scroll_opt=1
+vendor.perf.framepacing.enable=1
+vendor.perf.qfps.enable=1
+# Radio/Telephony
+persist.vendor.radio.dsds_to_ss=0
+persist.vendor.radio.dsds_to_ss_timer=120000
+# Secure/Qti
+vendor.keymint.retry_timer=5
+vendor.mseccam.auto.start=false
+vendor.pasr.activemode.enabled=true
+vendor.power.pasr.enabled=true
+vendor.secureprocessor.service_start=1
+vendor.trustedui.service_start=1
+vendor.trustedui_listener.service.enabled=false
+vendor.trustedui_listener.service_start=1
+vendor.wv.oemcrypto.debug.enable_external_display_check=false
+# END generated 17 Ultra stock prop additions
+####################################
+# from android-info.prop
+####################################
+####################################
+# from variable ADDITIONAL_VENDOR_PROPERTIES
+####################################
+ro.bionic.arch=arm64
+ro.bionic.cpu_variant=oryon
+ro.bionic.2nd_arch=
+ro.bionic.2nd_cpu_variant=
+dalvik.vm.isa.arm64.variant=oryon
+dalvik.vm.isa.arm64.features=default
+ro.minui.pixel_format=RGBX_8888
+ro.boot.dynamic_partitions=true
+ro.product.first_api_level=36
+ro.board.first_api_level=202504
+ro.board.api_level=202604
+ro.board.api_frozen=true
+ro.vendor.build.security_patch=2026-02-01
+ro.product.board=nezha
+ro.board.platform=canoe
+# Removed by post_process_props.py because ro.hwui.use_vulkan is a disallowed key
+#ro.hwui.use_vulkan=true
+ro.sf.lcd_density=520
+ro.build.ab_update=true
+ro.vendor.build.ab_ota_partitions=boot,dtbo,init_boot,odm,product,recovery,system,system_dlkm,system_ext,vbmeta,vbmeta_system,vendor,vendor_boot,vendor_dlkm
+ro.product.build.16k_page.enabled=false
+####################################
+# from variable PRODUCT_VENDOR_PROPERTIES
+####################################
+ro.zygote=zygote64
+dalvik.vm.dex2oat64.enabled=true
+keyguard.no_require_sim=true
+ro.com.android.dataroaming=true
+ro.config.ringtone=Ring_Synth_04.ogg
+# Removed by post_process_props.py because overridden by ro.config.notification_sound?=OnTheHunt.ogg
+#ro.config.notification_sound?=pixiedust.ogg
+persist.sys.dalvik.vm.lib.2=libart.so
+ro.logd.size.stats=64K
+log.tag.stats_log=I
+ro.carrier=unknown
+ro.config.notification_sound=OnTheHunt.ogg
+ro.config.alarm_alert=Alarm_Classic.ogg
+ro.recovery.usb.vid=18D1
+ro.recovery.usb.adb.pid=D001
+ro.recovery.usb.fastboot.pid=4EE0
+# Removed by post_process_props.py because overridden by ro.zygote=zygote64
+#ro.zygote?=zygote32
+external_storage.projid.enabled=1
+external_storage.casefold.enabled=1
+external_storage.sdcardfs.enabled=0
+ro.virtual_ab.enabled=true
+ro.virtual_ab.compression.enabled=true
+ro.virtual_ab.userspace.snapshots.enabled=true
+ro.virtual_ab.batch_writes=true
+ro.virtual_ab.io_uring.enabled=true
+ro.virtual_ab.compression.xor.enabled=true
+ro.virtual_ab.ublk.enabled=true
+dalvik.vm.heapstartsize=16m
+dalvik.vm.heapgrowthlimit=256m
+dalvik.vm.heapsize=512m
+dalvik.vm.heaptargetutilization=0.5
+dalvik.vm.heapminfree=8m
+dalvik.vm.heapmaxfree=32m
+ro.virtual_ab.compression.threads=true
+vendor.usb.controller=a600000.dwc3
+vendor.usb.use_gadget_hal=1
+####################################
+# from variable PRODUCT_DEFAULT_PROPERTY_OVERRIDES
+####################################
+persist.sys.usb.config=adb
+persist.vendor.usb.config=adb
+ro.adb.secure=0
+ro.debuggable=1
+ro.secure=0
+service.adb.root=1
+ro.boot.wificountrycode=DE
+####################################
+# from variable PRODUCT_PROPERTY_OVERRIDES
+####################################
+# end of file
