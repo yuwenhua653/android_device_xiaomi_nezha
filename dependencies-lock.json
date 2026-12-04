@@ -73,7 +73,7 @@
     "kernel/xiaomi/sm8850": {
       "name": "yuwenhua653/android_kernel_xiaomi_sm8850",
       "path": "kernel/xiaomi/sm8850",
-      "revision": "9a6373a461c65ddfd5bd4868e5efc78141c29f51",
+      "revision": "214ad24937c08146be3fe1f65cc936461a560d4d",
       "upstream": "refs/heads/nazha"
     },
     "kernel/xiaomi/sm8850-modules": {
