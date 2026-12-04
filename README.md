@@ -17,6 +17,8 @@ repo sync -c -j3 kernel/xiaomi/sm8850 kernel/xiaomi/sm8850-modules kernel/xiaomi
 
 部分 407 工作区使用的 `frameworks/base/packages/SystemUI/Android.bp` 仍引用 `axquicklook-client`。如果 Soong 报缺少这个模块，将 `Evolution-X/packages_services_AxQuickLook` 的 `cnb` 提交 `8499db252757d86d348a406eaae1f325ba4926f0` 同步到 `packages/services/AxQuickLook`。已在 SystemUI 移除该依赖的版本只需同步三个内核仓库。
 
+同一批 407 平台源码中，旧版 `packages/apps/Sandbox/Android.bp` 还在 `required` 里声明了 `AppLocker`。这个 target 由 `Evolution-X/packages_apps_AppLocker` 提供，原路径是 `packages/apps/AppLocker`。已登记这个项目的工作区沿用 manifest 的提交。对于使用 `ax_sandbox_shared` 并缺少该项目的版本，可登记 `cnb` 提交 `24f332ca1c43f2591c8c644ef788cfd74f4adbfe`，然后执行 `repo sync --no-manifest-update -c -j1 packages/apps/AppLocker`。独立应用及其特权权限清单由同一份 `Android.bp` 定义。新版 Sandbox 已集成解锁界面，是否需要单独同步可以按本地 `required` 判断。
+
 ## 编译内核分区
 
 在原来成功构建 407 的 ROM 环境里，用同一个 release 执行 `lunch`。从 ROM 根目录使用相对输出路径 `out_nezha_oss`，Soong 和内核会写入同一个目录。下面的 `cp2a` 请按该 ROM 实际使用的 release 填写。
