@@ -63,6 +63,10 @@ def main():
     args = parser.parse_args()
     if args.output.exists():
         parser.error('Output already exists; choose a new directory.')
+    # C2: Refuse any other stock revision before producing migration inputs.
+    with args.ota.open('rb') as stream:
+        if hashlib.file_digest(stream, 'md5').hexdigest() != '5d0985edfa844d226ed595df9590bbde':
+            parser.error('Expected the verified OS4.0.7.0.XPACNXM full OTA.')
     with zipfile.ZipFile(args.ota) as archive:
         payload = archive.getinfo('payload.bin')
         if payload.compress_type != zipfile.ZIP_STORED or payload.flag_bits & 1:

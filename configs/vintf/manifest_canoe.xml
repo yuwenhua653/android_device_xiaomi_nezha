@@ -1,0 +1,2 @@
+<!-- C2: Retain the stock407 vendor FCM; the ST NFC fragment owns eSE1. -->
+<manifest version="9.0" type="device" target-level="202504" />

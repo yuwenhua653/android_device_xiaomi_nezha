@@ -1,0 +1,10 @@
+ota-property-files=payload_metadata.bin:5142:380790,payload.bin:5142:10513687628,payload_properties.txt:10513692828:157,apex_info.pb:2493:1486,care_map.pb:4026:1049,metadata:69:724,metadata.pb:861:1584                          
+ota-required-cache=0
+ota-streaming-property-files=payload.bin:5142:10513687628,payload_properties.txt:10513692828:157,apex_info.pb:2493:1486,care_map.pb:4026:1049,metadata:69:724,metadata.pb:861:1584                            
+ota-type=AB
+post-build=Xiaomi/nezha/nezha:17/CP2A.260605.016/17OS4.0.261104.171523664.QCPECN.S:user/release-keys
+post-build-incremental=17OS4.0.261104.171523664.QCPECN.S
+post-sdk-level=37
+post-security-patch-level=2026-10-01
+post-timestamp=1793789279
+pre-device=nezha

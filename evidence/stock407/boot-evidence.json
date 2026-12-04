@@ -1,0 +1,42 @@
+{
+  "boot": {
+    "sha256": "1f7a147e34b6ca82621a194b3b6fa54735ae2236e34c65c42df41ec05422e832",
+    "image_size": 100663296,
+    "header_version": 4,
+    "kernel_size": 41511424,
+    "ramdisk_size": 0,
+    "os_version_raw": 0,
+    "header_size": 1584,
+    "cmdline": ""
+  },
+  "init_boot": {
+    "sha256": "1f5105d5fba35d5a6ef14a429de595a7149044dcac2b90e74a18ac413b9933f2",
+    "image_size": 8388608,
+    "header_version": 4,
+    "kernel_size": 0,
+    "ramdisk_size": 2588339,
+    "os_version_raw": 0,
+    "header_size": 1584,
+    "cmdline": ""
+  },
+  "vendor_boot": {
+    "sha256": "68a80b12e8210e0683fb0f275e0df2134db591113c9d6d91acbd34f54f4409cf",
+    "image_size": 100663296,
+    "header_version": 4,
+    "page_size": 4096,
+    "ramdisk_size": 22246717,
+    "header_size": 2128,
+    "dtb_size": 6557351,
+    "cmdline": "video=vfb:640x400,bpp=32,memsize=3072000 erofs.reserved_pages=64 swinfo.fingerprint=nezha:16/OS4.0.7.0.XPACN:user bootconfig",
+    "ramdisk_entries": 1,
+    "bootconfig": "androidboot.hardware=qcom\nandroidboot.memcg=1\nandroidboot.usbcontroller=a600000.dwc3\nandroidboot.load_modules_parallel=true\nandroidboot.hypervisor.protected_vm.supported=true\nandroidboot.hypervisor.version=gunyah\nandroidboot.vendor.qspa=true\nandroidboot.serialconsole=0\n",
+    "fragments": [
+      {
+        "size": 22246717,
+        "offset": 0,
+        "type": 1,
+        "name": ""
+      }
+    ]
+  }
+}

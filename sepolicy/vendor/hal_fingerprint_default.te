@@ -1,0 +1,2 @@
+
+get_prop(hal_fingerprint_default, vendor_touch_hostprocess_prop)

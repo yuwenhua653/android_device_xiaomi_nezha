@@ -1,0 +1,2 @@
+
+allow vendor_vppservice vendor_qdsp_device:chr_file { ioctl read };

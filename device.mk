@@ -3,7 +3,7 @@ LOCAL_PATH := device/xiaomi/nezha
 $(call inherit-product, device/xiaomi/sm8850-common/common.mk)
 LOCAL_PATH := device/xiaomi/nezha
 
-# nezha stock307 file selection; runtime dependency validation is still required.
+# C2: Extract the device blobs from the exact stock407 package.
 $(call inherit-product, vendor/xiaomi/nezha/nezha-vendor.mk)
 PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
 
@@ -52,11 +52,13 @@ PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += device/xiaomi/nezha/overlay-camera-comp
 $(call inherit-product, device/xiaomi/nezha-miuicamera/device.mk)
 # END NEZHA MIUICAMERA PORT
 
-# BEGIN NEZHA QFD STOCK307 SUPPLEMENT
-$(call inherit-product, device/xiaomi/nezha-qfd/device.mk)
-# END NEZHA QFD STOCK307 SUPPLEMENT
+# C2: QFD libraries and configuration now come from the stock407 device list.
 
 # BEGIN NEZHA CAMERA R2 LIVEPHOTO PRODUCT PROPERTY
 # Product init owns this stock MiuiCamera feature property.
 PRODUCT_PRODUCT_PROPERTIES += ro.product.camera.livephoto.support?=3
 # END NEZHA CAMERA R2 LIVEPHOTO PRODUCT PROPERTY
+
+# Required by the stock407 display composer service.
+PRODUCT_PACKAGES += vendor.qti.hardware.display.composer3-V4-ndk.vendor
+PRODUCT_PACKAGES += NezhaUdfpsVisualOverlay

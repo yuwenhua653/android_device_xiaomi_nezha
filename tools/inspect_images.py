@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 import ctypes,ctypes.util,gzip,hashlib,json,struct
+from os import environ
 from pathlib import Path
 import argparse
 parser=argparse.ArgumentParser(description="Inspect the known LOS boot v4 images; no flashing.")
@@ -10,7 +11,7 @@ def align(n,p):return (n+p-1)//p*p
 def decomp(b):
  if b[:2]==b'\x1f\x8b':return gzip.decompress(b)
  if b[:4]==b'\x02\x21\x4c\x18':
-  lib=ctypes.CDLL(ctypes.util.find_library('lz4'));lib.LZ4_decompress_safe.argtypes=[ctypes.c_char_p,ctypes.c_void_p,ctypes.c_int,ctypes.c_int];lib.LZ4_decompress_safe.restype=ctypes.c_int
+  lib=ctypes.CDLL(environ.get('LZ4_LIBRARY') or ctypes.util.find_library('lz4'));lib.LZ4_decompress_safe.argtypes=[ctypes.c_char_p,ctypes.c_void_p,ctypes.c_int,ctypes.c_int];lib.LZ4_decompress_safe.restype=ctypes.c_int
   pos=4;parts=[]
   while pos+4<=len(b):
    n=struct.unpack_from('<I',b,pos)[0];pos+=4

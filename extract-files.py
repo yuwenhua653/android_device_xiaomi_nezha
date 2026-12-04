@@ -5,7 +5,7 @@
 #
 
 import os
-os.environ["XIAOMI_BLOB_PROFILE"] = "nezha-stock307"
+os.environ["XIAOMI_BLOB_PROFILE"] = "nezha-stock407"
 
 import extract_utils.tools
 from extract_utils.fixups_blob import (
@@ -37,6 +37,11 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    # NEZHA_STOCK407_PENDANT_SYMBOL_VERSION
+    'odm/lib64/libpendant_wrapper.so': blob_fixup()
+        .clear_symbol_version('AHardwareBuffer_release')
+        .clear_symbol_version('AHardwareBuffer_unlock'),
+
     # BEGIN NEZHA PRIMARY AUDIO AIDL COMPAT FIX
     'odm/etc/audio/audio_module_config_primary.xml': blob_fixup()
         .regex_replace('(?ms)^        <!-- MIUI ADD: Audio_MultiRoute -->\\n        <mixPort name="virtual_deep_buffer"[^>]*>\\n.*?        </mixPort>\\n        <!-- END Audio_MultiRoute -->\\n', '')
@@ -76,7 +81,7 @@ blob_fixups: blob_fixups_user_type = {
         'odm/lib64/libAncHumanPreviewBokeh.so',
         'odm/lib64/libarcsoft_beautyshot.so',
         'odm/lib64/libwa_widelens_undistort.so',
-        'vendor/lib64/libMiPhotoFilter.so'
+        'odm/lib64/libMiPhotoFilter.so'
     ): blob_fixup()
         .clear_symbol_version('AHardwareBuffer_allocate')
         .clear_symbol_version('AHardwareBuffer_describe')
@@ -86,8 +91,8 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version('AHardwareBuffer_lock')
         .clear_symbol_version('AHardwareBuffer_isSupported'),
     (
-        'vendor/lib64/camera/components/com.qti.node.dewarp.so',
-        'vendor/lib64/vendor.qti.hardware.camera.offlinecamera-service-impl.so',
+        'odm/lib64/camera/components/com.qti.node.dewarp.so',
+        'odm/lib64/vendor.qti.hardware.camera.offlinecamera-service-impl.so',
     ): blob_fixup()
         .remove_needed('android.hardware.graphics.allocator-V1-ndk.so'),
     (
@@ -136,18 +141,18 @@ blob_fixups: blob_fixups_user_type = {
         "odm/lib64/camera/preloadplugins/com.xiaomi.plugin.offlineyuvsplit.so",
         "odm/lib64/camera/preloadplugins/com.xiaomi.plugin.offlineyuvwarp.so",
         "odm/lib64/com.xiaomi.plugin.ecdengine.so",
-        "vendor/bin/hw/vendor.qti.camera.provider-service_64",
-        "vendor/lib64/camera/components/com.mi.node.fd.so",
-        "vendor/lib64/camera/components/com.qti.node.fd.so",
-        "vendor/lib64/com.xiaomi.stubv1.camx.so",
-        "vendor/lib64/hw/camera.qcom.core.so",
-        "vendor/lib64/libcamxdumpinforecorder.so",
-        "vendor/lib64/libmicamera_hal_core.so",
-        "vendor/lib64/libsimulation.so",
-        "vendor/lib64/com.xiaomi.stub.chi.so",
+        "odm/bin/hw/vendor.qti.camera.provider-service_64",
+        "odm/lib64/camera/components/com.mi.node.fd.so",
+        "odm/lib64/camera/components/com.qti.node.fd.so",
+        "odm/lib64/com.xiaomi.stubv1.camx.so",
+        "odm/lib64/hw/camera.qcom.core.so",
+        "odm/lib64/libcamxdumpinforecorder.so",
+        "odm/lib64/libmicamera_hal_core.so",
+        "odm/lib64/libsimulation.so",
+        "odm/lib64/com.xiaomi.stub.chi.so",
         "odm/lib64/camera/preloadplugins/com.xiaomi.plugin.offcamawbideal.so",
         "odm/lib64/camera/preloadplugins/com.xiaomi.plugin.offcamtintless.so",
-        "vendor/lib64/libmicamera_aidl_provider.so",
+        "odm/lib64/libmicamera_aidl_provider.so",
     ): blob_fixup()
         .replace_needed(
             'libtinyxml2.so',
@@ -156,10 +161,10 @@ blob_fixups: blob_fixups_user_type = {
 }  # fmt: skip
 
 
-# Only selected stock307 paths may receive device fixups.
+# C2: Extract-utils applies fixups to installed destinations, after renames.
 from pathlib import Path
 _selected = {
-    line.split('|')[0].split(';')[0].lstrip('-').split(':')[0]
+    line.split('|')[0].split(';')[0].lstrip('-').split(':')[-1]
     for line in Path(__file__).with_name('proprietary-files.txt').read_text().splitlines()
     if line and not line.startswith('#')
 }
@@ -181,12 +186,12 @@ _nezha_mcx_spec = _nezha_mcx_spec_from_path(
 _nezha_mcx_helper = _nezha_mcx_module_from_spec(_nezha_mcx_spec)
 _nezha_mcx_spec.loader.exec_module(_nezha_mcx_helper)
 
-_nezha_mcx_path = 'vendor/lib64/hw/com.qti.chi.override.so'
+_nezha_mcx_path = 'odm/lib64/hw/com.qti.chi.override.so'
 if _nezha_mcx_path not in _selected:
-    raise RuntimeError('MCX R2: vendor CHI missing from proprietary-files.txt')
+    raise RuntimeError('MCX R2: odm CHI missing from proprietary-files.txt')
 if any(_nezha_mcx_path in ((key,) if isinstance(key, str) else key)
        for key in blob_fixups):
-    raise RuntimeError('MCX R2: vendor CHI already has another fixup')
+    raise RuntimeError('MCX R2: odm CHI already has another fixup')
 blob_fixups[_nezha_mcx_path] = blob_fixup().call(
     _nezha_mcx_helper.mcx_fixup, need_tmp_dir=False)
 del _nezha_mcx_path

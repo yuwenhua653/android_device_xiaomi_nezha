@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Reproduce prebuilt inputs from the verified stock307 images; never flash."""
+"""Reproduce prebuilt inputs from the verified stock407 images; never flash."""
 import argparse
 import hashlib
 import json
@@ -11,12 +11,12 @@ import tempfile
 from pathlib import Path
 
 p = argparse.ArgumentParser(description=__doc__)
-p.add_argument('images', type=Path, help='Directory containing extracted stock307 partition images')
+p.add_argument('images', type=Path, help='Directory containing extracted stock407 partition images')
 p.add_argument('output', type=Path, help='New directory for nezha-kernel inputs')
 a = p.parse_args()
 images, output = a.images.resolve(), a.output.resolve()
 base = Path(__file__).resolve().parents[1]
-expected = json.loads((base/'evidence/stock307/image-sha256.json').read_text())
+expected = json.loads((base/'evidence/stock407/image-sha256.json').read_text())
 names = ['boot.img', 'init_boot.img', 'vendor_boot.img', 'dtbo.img',
          'system_dlkm.img', 'vendor_dlkm.img']
 if output.exists():
@@ -27,7 +27,7 @@ for name in names:
     with (images/name).open('rb') as f:
         digest = hashlib.file_digest(f, 'sha256').hexdigest()
     if digest != expected[name]:
-        p.error(f'{name}: does not match the verified stock307 partition hashes.')
+        p.error(f'{name}: does not match the verified stock407 partition hashes.')
 
 output.parent.mkdir(parents=True, exist_ok=True)
 with tempfile.TemporaryDirectory(prefix='nezha-prebuilts-', dir=output.parent) as tmp:
@@ -50,14 +50,14 @@ with tempfile.TemporaryDirectory(prefix='nezha-prebuilts-', dir=output.parent) a
         if not list(modules.rglob('*.ko')) or not list(modules.rglob('modules.load')):
             raise RuntimeError(f'{name}: module extraction was incomplete')
         shutil.copytree(modules, result/name, symlinks=True)
-    # Counts are evidence from this exact package, not generic device assumptions.
-    for folder, count in [('vendor_ramdisk', 430), ('vendor_dlkm', 381), ('system_dlkm', 103)]:
+    # C2/C3: Counts measured from this exact stock407 package; flatten duplicates excluded.
+    for folder, count in [('vendor_ramdisk', 471), ('vendor_dlkm', 404), ('system_dlkm', 103)]:
         found = len(list((result/folder).rglob('*.ko')))
         if found != count:
             raise RuntimeError(f'{folder}: expected {count} modules, got {found}')
     (result/'README.txt').write_text(
-        'Prebuilts extracted from stock307; image hashes verified against OTA manifest.\n'
+        'Prebuilts extracted from stock407; image hashes verified against OTA manifest.\n'
         'Matching kernel headers are NOT included or reconstructed.\n'
         'Not a flashable package. See the bring-up README.\n')
     result.rename(output)
-print(f'Prepared stock307 prebuilts: {output}')
+print(f'Prepared stock407 prebuilts: {output}')

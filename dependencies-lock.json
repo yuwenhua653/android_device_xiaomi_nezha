@@ -1,38 +1,16 @@
 {
-  "target": "Evolution X cnb / nezha / stock307",
+  "target": "Evolution X cnb / nezha / OS4.0.7.0.XPACNXM",
   "input_manifest_sha256": "c6bfdc3b1a50dca9b2d0012bd2a941e325a64fde6354368c3beadc35cecc8160",
   "projects": {
     "hardware/xiaomi": {
-      "name": "Evolution-X-Devices/hardware_xiaomi",
+      "name": "yuwenhua653/android_hardware_xiaomi",
       "path": "hardware/xiaomi",
-      "revision": "530376eb9a03cd332c6e0d1f7c13766218f72595",
-      "upstream": "cnb",
-      "dest-branch": "cnb",
-      "groups": "local::myron"
-    },
-    "device/xiaomi/myron": {
-      "name": "K90PM-Development/android_device_xiaomi_myron",
-      "path": "device/xiaomi/myron",
-      "revision": "ea62443904616a1201ab1ed7d138f1d324674193",
-      "upstream": "evolution-cnb",
-      "dest-branch": "evolution-cnb",
-      "groups": "local::myron"
+      "revision": "b0ec3946e86eb5b39fb1693225792173ba7e9318"
     },
     "device/xiaomi/sm8850-common": {
-      "name": "K90PM-Development/android_device_xiaomi_sm8850-common",
+      "name": "yuwenhua653/android_device_xiaomi_sm8850-common",
       "path": "device/xiaomi/sm8850-common",
-      "revision": "8c56273ba731f8052839be485f6372ae424b0a46",
-      "upstream": "evolution-cnb",
-      "dest-branch": "evolution-cnb",
-      "groups": "local::myron"
-    },
-    "kernel/xiaomi/myron-prebuilt": {
-      "name": "K90PM-Development/android_kernel_xiaomi_myron-prebuilt",
-      "path": "kernel/xiaomi/myron-prebuilt",
-      "revision": "9999f765b53876bf7a013a4fde5221153ad570fc",
-      "upstream": "main",
-      "dest-branch": "main",
-      "groups": "local::myron"
+      "revision": "24127dc7bbb654a96e196ab51a4e929a2e9c8948"
     },
     "tools/extract-utils": {
       "name": "LineageOS/android_tools_extract-utils",
@@ -66,18 +44,76 @@
       "revision": "b36ee93beb6de5dc2fdb8a074608233102070b53",
       "upstream": "refs/heads/cnb",
       "dest-branch": "refs/heads/cnb"
+    },
+    "device/xiaomi/nezha": {
+      "name": "yuwenhua653/android_device_xiaomi_nezha",
+      "path": "device/xiaomi/nezha",
+      "revision": "291cc3a0d851769605bc8211e4913a67bb288b2e"
+    },
+    "vendor/xiaomi/nezha": {
+      "name": "yuwenhua653/android_vendor_xiaomi_nezha",
+      "path": "vendor/xiaomi/nezha",
+      "revision": "921a083dfda2e19f2f6e1ca9e80d3b102a1dcb8d",
+      "requires_stock407_regeneration": false,
+      "local_stock407_generation": {
+        "files": 2704,
+        "pending_elf_files": 0
+      }
+    },
+    "vendor/xiaomi/sm8850-common": {
+      "name": "yuwenhua653/android_vendor_xiaomi_sm8850-common",
+      "path": "vendor/xiaomi/sm8850-common",
+      "revision": "786d4b8db216c04f2a95fa0048f2c3cac9343f62",
+      "requires_stock407_regeneration": false,
+      "local_stock407_generation": {
+        "files": 1669,
+        "pending_elf_files": 0
+      }
     }
   },
   "kernel_prebuilt": {
-    "url": "https://github.com/yuwenhua653/android_kernel_xiaomi_nezha-prebuilt",
-    "branch": "stock307",
-    "commit": "8e0c21732132b3a6b773636ad257e57f70358dc0"
+    "origin": "nezha-ota_full-OS4.0.7.0.XPACNXM-user-17.0-5d0985edfa.zip",
+    "ota_md5": "5d0985edfa844d226ed595df9590bbde",
+    "path": "device/xiaomi/nezha-kernel",
+    "provenance": "stock407-provenance.json",
+    "build_kernel_from_source": false
   },
-  "headers_candidate": {
-    "repository": "K90PM-Development/android_kernel_xiaomi_myron-prebuilt",
-    "commit": "9999f765b53876bf7a013a4fde5221153ad570fc",
-    "tree": "eaab8be1de8ba8b43a4fd0e31792ea147e614e95",
-    "path": "kernel-headers",
-    "abi_verified_for_nezha": false
+  "adaptation": {
+    "constraints": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "state": "r10 Linux vendor generation and header preparation completed; platform patch applied; device/vendor installation and ROM build pending",
+    "overlay": "nezha-stock407-migration.patch",
+    "lock_scope": "Base repository commits plus local adaptation; vendor trees must be regenerated from stock407."
+  },
+  "kernel_headers": {
+    "path": "device/xiaomi/nezha-headers",
+    "origin": "stock407 system_dlkm kheaders.ko",
+    "raw_uapi_headers": 981,
+    "export_only": true,
+    "build_integration_verified": false,
+    "raw_header_container": "include/stock407-uapi.tar.gz",
+    "retained_vendor_extension": "display/drm/sde_drm.h from the supplied backup; driver ABI not yet verified",
+    "preexported_manifest": "include/header-tools/preexported-headers.json",
+    "declared_header_outputs": 981,
+    "platform_patch": "platform-patches/stock407-headers/stock407-headers.patch",
+    "exported_archive_generated": true,
+    "exported_archive_sha256": "28a1f83904ced93a73552bd258767d82d2d312718b761db77dd8f728f0851fa3",
+    "platform_patch_applied": true
+  },
+  "camera_companion": {
+    "device_path": "device/xiaomi/nezha-miuicamera",
+    "vendor_path": "vendor/xiaomi/nezha-miuicamera",
+    "native_stock_build": "OS4.0.7.0.XPACNXM",
+    "apk_origin": "Existing patched app recovered from device-trees.tar.gz",
+    "apk_in_source_overlay": false,
+    "apk_restore": "device/xiaomi/nezha-miuicamera/restore_backup_apk.py",
+    "source_contract": "device/xiaomi/nezha-miuicamera/source-files.json",
+    "build_and_runtime_verified": false,
+    "actual_framework_build_guard": true,
+    "actual_framework_abi_checked": true
   }
 }

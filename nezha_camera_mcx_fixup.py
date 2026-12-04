@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Apply the tested stock307 MCX lookup fix, guarded by whole-file SHA-256.
+"""C1/C2: Port the stock307 MCX lookup fix to the exact stock407 blob, guarded by whole-file SHA-256.
 
-Only vendor/lib64/hw/com.qti.chi.override.so from stock307 is supported.
+Only odm/lib64/hw/com.qti.chi.override.so from stock407 is supported.
 The shorter lookup pattern retains the dot boundary without changing the
 string allocation or its terminating NUL. The loader still uses the complete
 filename returned by the directory scan.
 
-extract-utils integration (vendor CHI only)::
+extract-utils integration (odm CHI only)::
 
     blob_fixup().call(mcx_fixup, need_tmp_dir=False)
 
@@ -24,10 +24,10 @@ import sys
 import tempfile
 
 
-ORIGINAL_SHA256 = "877ecd51331f1a1e7e512a62abf6258ae6b1b7e8e97648416948050270764ccf"
-PATCHED_SHA256 = "41dc731b818b77f9f97b5964af1479402df9b99013b936cc6aa244a4da537807"
-EXPECTED_SIZE = 7910544
-PATCH_OFFSET = 0xB7BE3
+ORIGINAL_SHA256 = "9709af32a456c49f09a23408e4db37a74c99cbf654c45780810f13829182bead"
+PATCHED_SHA256 = "05c622c1d9598ffdfe829cd300695c49ec4871f348d5d47fab32b24b89fbf0c8"
+EXPECTED_SIZE = 7902296
+PATCH_OFFSET = 0xb7996
 ORIGINAL_PATTERN = b"linearmapper"
 PATCHED_PATTERN = b".linearmappe"
 
@@ -100,7 +100,10 @@ def patch_file(path, *, apply=False):
         with os.fdopen(fd, "wb") as stream:
             stream.write(patched)
             stream.flush()
-            os.fchmod(stream.fileno(), stat.S_IMODE(metadata.st_mode))
+            if hasattr(os, "fchmod"):
+                os.fchmod(stream.fileno(), stat.S_IMODE(metadata.st_mode))
+            else:
+                os.chmod(temporary, stat.S_IMODE(metadata.st_mode))
             os.fsync(stream.fileno())
         # Do not replace a concurrently edited or newly symlinked blob.
         latest, latest_stat = _read_regular(path)

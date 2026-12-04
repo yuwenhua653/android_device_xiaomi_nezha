@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.lineageos.overlay.nezha.udfps.visual">
+    <application android:hasCode="false" />
+    <overlay android:targetPackage="com.android.systemui"
+        android:isStatic="true" android:priority="999" />
+</manifest>
