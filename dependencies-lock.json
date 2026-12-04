@@ -69,12 +69,30 @@
         "files": 1669,
         "pending_elf_files": 0
       }
+    },
+    "kernel/xiaomi/sm8850": {
+      "name": "yuwenhua653/android_kernel_xiaomi_sm8850",
+      "path": "kernel/xiaomi/sm8850",
+      "revision": "9a6373a461c65ddfd5bd4868e5efc78141c29f51",
+      "upstream": "refs/heads/nazha"
+    },
+    "kernel/xiaomi/sm8850-modules": {
+      "name": "yuwenhua653/android_kernel_xiaomi_sm8850-modules",
+      "path": "kernel/xiaomi/sm8850-modules",
+      "revision": "bd72d19bdf3a9c4256a08cbdb8ff952b05cb5089",
+      "upstream": "refs/heads/nazha"
+    },
+    "kernel/xiaomi/sm8850-devicetrees": {
+      "name": "yuwenhua653/android_kernel_xiaomi_sm8850-devicetrees",
+      "path": "kernel/xiaomi/sm8850-devicetrees",
+      "revision": "d5619873a3c8818255ce9b73150d015b8a43df16",
+      "upstream": "refs/heads/nazha"
     }
   },
   "kernel_source": {
     "default": true,
     "dependencies": "evolution.dependencies",
-    "configuration": "kernel/xiaomi/nezha/sm8850/android/nezha-native"
+    "configuration": "kernel/xiaomi/sm8850/android/nezha-native"
   },
   "kernel_prebuilt": {
     "selection": "TARGET_FORCE_PREBUILT_KERNEL=true",

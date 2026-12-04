@@ -4,21 +4,16 @@
 
 ## 同步源码
 
-三个 `nazha` 内核项目固定在 `evolution.dependencies`。17 Ultra 使用独立目录 `kernel/xiaomi/nezha/`，里面的 `sm8850`、`sm8850-modules` 和 `sm8850-devicetrees` 分别提供内核、外部模块和设备树。该布局可以与已有的 myron 内核共用同一套 ROM 源码。
+设备依赖通过 Evolution X 的 `evolution.dependencies` 声明。三个仓库都跟踪 `nazha` 分支，放在 `kernel/xiaomi/sm8850`、`kernel/xiaomi/sm8850-modules` 和 `kernel/xiaomi/sm8850-devicetrees`。
 
-在编过国行 407 的 ROM 根目录运行：
-
-```sh
-python3 device/xiaomi/nezha/tools/sync-oss-kernel.py
-```
-
-工具检查合并后的 repo manifest，只为 17U 的三个目标路径补充登记、同步或复用 checkout，并逐个核对 HEAD。原先直接复制到工作区的 407 设备树和已接入旧公共路径的设备树，可以通过独立同步包升级，也可以从新的设备仓 checkout 运行：
+在登记了 17U 设备树的 ROM 工作区，从源码根目录同步：
 
 ```sh
-src=$(mktemp -d)
-git clone --depth=1 --branch nazha https://github.com/yuwenhua653/android_device_xiaomi_nezha.git "$src" &&
-    python3 "$src/tools/sync-oss-kernel.py"
+python3 vendor/lineage/build/tools/roomservice.py lineage_nezha true
+repo sync -c -j3 kernel/xiaomi/sm8850 kernel/xiaomi/sm8850-modules kernel/xiaomi/sm8850-devicetrees
 ```
+
+从其他机型切换时，先用内核仓的 `android/nezha-native/manifest.xml` 替换旧的 17U local manifest，再同步这三个路径。该 manifest 使用 `remove-project` 按路径替换已有项目。构建时使用的固定提交可通过 `repo manifest -r` 导出。
 
 ## 编译内核分区
 
