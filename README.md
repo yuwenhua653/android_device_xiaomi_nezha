@@ -22,11 +22,11 @@ git clone --depth=1 --branch nazha https://github.com/yuwenhua653/android_device
 
 ## 编译内核分区
 
-在原来成功构建 407 的 ROM 环境里，用同一个 release 执行 `lunch`。源码构建使用独立的绝对输出路径。下面的 `cp2a` 请按该 ROM 实际使用的 release 填写。
+在原来成功构建 407 的 ROM 环境里，用同一个 release 执行 `lunch`。从 ROM 根目录使用相对输出路径 `out_nezha_oss`，Soong 和内核会写入同一个目录。下面的 `cp2a` 请按该 ROM 实际使用的 release 填写。
 
 ```sh
 unset TARGET_FORCE_PREBUILT_KERNEL OUT_DIR_COMMON_BASE
-export OUT_DIR="$PWD/out_nezha_oss"
+export OUT_DIR=out_nezha_oss
 source build/envsetup.sh
 lunch lineage_nezha-cp2a-userdebug
 m -j4 bootimage vendorbootimage dtboimage system_dlkmimage vendor_dlkmimage

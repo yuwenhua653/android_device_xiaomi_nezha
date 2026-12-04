@@ -17,8 +17,10 @@ from pathlib import Path
 DEVICE = Path("device/xiaomi/nezha")
 DONOR = Path(__file__).resolve().parents[1]
 KERNEL_PARENT = Path("kernel/xiaomi/nezha")
-BASES = {"shared": "14ccb4dfb450e13089cbf6d909a1394e25428ee6",
-         "stock": "3c1100127df5bb014a8751bbee0c7b628f50e049"}
+# Try the oldest migration first so all applicable changes reach older copies.
+BASES = {"stock": "3c1100127df5bb014a8751bbee0c7b628f50e049",
+         "shared": "14ccb4dfb450e13089cbf6d909a1394e25428ee6",
+         "isolated": "c323dd150f615909d8a44c1d7387c7dc175ab9c1"}
 BUILD_FILES = ("BoardConfig.mk", "device.mk", "evolution.dependencies",
                "configs/dtbo.cfg", "kernel/dtbimage.mk", "kernel/dtboimage.mk")
 DOC_FILES = ("dependencies-lock.json", "README.md")
@@ -68,7 +70,7 @@ def device_inputs():
         if actual.is_file() and hashlib.sha256(actual.read_bytes()).hexdigest() == targets[path]:
             continue
         variants = patches[path]
-        if actual.is_file() and (b"" in variants or any(
+        if actual.is_file() and (not any(variants) or any(
                 apply_patch(diff, "--reverse", "--check", check=False, quiet=True).returncode == 0
                 for diff in variants if diff)):
             continue
@@ -76,6 +78,10 @@ def device_inputs():
                       apply_patch(diff, "--check", check=False, quiet=True).returncode == 0), None)
         if patch:
             pending.append(patch)
+        elif (actual.is_file() and b"" in variants and all(
+                b"\nnew file mode " in diff for diff in variants if diff)):
+            # Existing local copy of a file only added by the oldest migration.
+            continue
         elif path in DOC_FILES:
             print(f"保留本机说明文件状态：{actual}", flush=True)
         else:

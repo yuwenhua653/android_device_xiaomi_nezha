@@ -4,7 +4,7 @@
     "target_path": "kernel/xiaomi/nezha/sm8850",
     "remote": "github",
     "branch": "nazha",
-    "revision": "6f1e91f88f32b061ba8ae1774b11d6643d7dcd28"
+    "revision": "9da21f84f792888dc4d33117d3aa526c79659bd8"
   },
   {
     "repository": "yuwenhua653/android_kernel_xiaomi_sm8850-modules",
