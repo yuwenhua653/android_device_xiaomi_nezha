@@ -13,7 +13,9 @@ python3 vendor/lineage/build/tools/roomservice.py lineage_nezha true
 repo sync -c -j3 kernel/xiaomi/sm8850 kernel/xiaomi/sm8850-modules kernel/xiaomi/sm8850-devicetrees
 ```
 
-从其他机型切换时，先用内核仓的 `android/nezha-native/manifest.xml` 替换旧的 17U local manifest，再同步这三个路径。该 manifest 使用 `remove-project` 按路径替换已有项目。构建时使用的固定提交可通过 `repo manifest -r` 导出。
+从 K90PM 等已有工作区切换时，先运行 `repo manifest -o -` 核对三个路径的现有登记。可以直接更新登记这些路径的 local manifest，也可以把内核仓的 `android/nezha-native/manifest.xml` 放到 `.repo/local_manifests/`，并让它按文件名排在所有登记这三个路径的清单之后。后加载的清单再次添加同一路径时，repo 会报 `duplicate path`。再次运行 `repo manifest -o -`，确认三个路径各出现一次并指向 Xiaomi 仓库的 `nazha` 分支，再将旧工作树移到 ROM 根目录之外并同步。`repo manifest -r` 可以导出实际检出的提交。
+
+部分 407 工作区使用的 `frameworks/base/packages/SystemUI/Android.bp` 仍引用 `axquicklook-client`。如果 Soong 报缺少这个模块，将 `Evolution-X/packages_services_AxQuickLook` 的 `cnb` 提交 `8499db252757d86d348a406eaae1f325ba4926f0` 同步到 `packages/services/AxQuickLook`。已在 SystemUI 移除该依赖的版本只需同步三个内核仓库。
 
 ## 编译内核分区
 
