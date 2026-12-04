@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Prepare the three pinned Nezha kernel projects from the Android top."""
 import fcntl
+import hashlib
 import json
 import os
 import re
@@ -15,9 +16,13 @@ from pathlib import Path
 
 DEVICE = Path("device/xiaomi/nezha")
 DONOR = Path(__file__).resolve().parents[1]
-PORT = "797d2793a2f3f85465d217b87ebf576f2ad473a2"
-PORT_FILES = ("BoardConfig.mk", "device.mk", "evolution.dependencies",
-              "configs/dtbo.cfg", "kernel/dtbimage.mk", "kernel/dtboimage.mk")
+KERNEL_PARENT = Path("kernel/xiaomi/nezha")
+BASES = {"shared": "14ccb4dfb450e13089cbf6d909a1394e25428ee6",
+         "stock": "3c1100127df5bb014a8751bbee0c7b628f50e049"}
+BUILD_FILES = ("BoardConfig.mk", "device.mk", "evolution.dependencies",
+               "configs/dtbo.cfg", "kernel/dtbimage.mk", "kernel/dtboimage.mk")
+DOC_FILES = ("dependencies-lock.json", "README.md")
+PORT_FILES = (*BUILD_FILES, "tools/sync-oss-kernel.py", *DOC_FILES)
 MANIFEST = Path(".repo/local_manifests/zz-nezha-oss-kernel.xml")
 REPO = shutil.which("repo") or str(Path(".repo/repo/repo").absolute())
 
@@ -30,36 +35,55 @@ def run(*args, cwd=None, data=None, check=True, quiet=False, env=None):
 def migration():
     if zipfile.is_zipfile(sys.argv[0]):
         with zipfile.ZipFile(sys.argv[0]) as archive:
-            return ([archive.read("migration/" + path + ".patch") for path in PORT_FILES],
-                    archive.read("migration/evolution.dependencies"))
+            targets = json.loads(archive.read("migration/targets.json"))
+            patches = {p: [archive.read(f"migration/{key}/{p}.patch") for key in BASES]
+                       for p in PORT_FILES}
+            return targets, patches, json.loads(archive.read("migration/evolution.dependencies"))
     if not (DONOR / ".git").exists():
-        sys.exit("请用独立的同步包，或从 nazha 设备仓的 Git checkout 运行本工具。")
-    if run("git", "cat-file", "-e", PORT + "^", cwd=DONOR, check=False, quiet=True).returncode:
-        run("git", "fetch", "--depth=2", "origin", PORT, cwd=DONOR)
-    diffs = [run("git", "diff", "--no-ext-diff", "--no-textconv", "--binary",
-                 PORT + "^", PORT, "--", path, cwd=DONOR).stdout for path in PORT_FILES]
-    deps = run("git", "show", PORT + ":evolution.dependencies", cwd=DONOR).stdout
-    return diffs, deps
+        sys.exit("请用独立同步包，或从 nazha 设备仓的 Git checkout 运行本工具。")
+    for base in BASES.values():
+        if run("git", "cat-file", "-e", base + "^{commit}", cwd=DONOR, check=False, quiet=True).returncode:
+            run("git", "fetch", "--depth=1", "origin", base, cwd=DONOR)
+    targets, patches = {}, {}
+    for path in PORT_FILES:
+        content = run("git", "show", "HEAD:" + path, cwd=DONOR).stdout
+        targets[path] = hashlib.sha256(content).hexdigest()
+        patches[path] = [run("git", "diff", "--no-ext-diff", "--no-textconv", "--binary",
+                             base, "HEAD", "--", path, cwd=DONOR).stdout for base in BASES.values()]
+    return targets, patches, json.loads(run("git", "show", "HEAD:evolution.dependencies", cwd=DONOR).stdout)
 
 
 def device_inputs():
-    deps_file = DEVICE / "evolution.dependencies"
-    board = (DEVICE / "BoardConfig.mk").read_text()
-    if ("android/nezha-native/BoardConfigModules.mk" in board
-            and "android/nezha-native/device.mk" in (DEVICE / "device.mk").read_text()
-            and all((DEVICE / p).is_file() for p in PORT_FILES)):
-        return b"", json.loads(deps_file.read_bytes())
-    diffs, deps = migration()
+    if (not zipfile.is_zipfile(sys.argv[0]) and DONOR == DEVICE.resolve()
+            and all((DEVICE / path).is_file() for path in BUILD_FILES)
+            and str(KERNEL_PARENT / "sm8850/android/nezha-native/BoardConfigKernel.mk")
+            in (DEVICE / "BoardConfig.mk").read_text()
+            and str(KERNEL_PARENT / "sm8850/android/nezha-native/device.mk")
+            in (DEVICE / "device.mk").read_text()):
+        return b"", json.loads((DEVICE / "evolution.dependencies").read_bytes())
+    targets, patches, deps = migration()
     pending = []
-    for path, diff in zip(PORT_FILES, diffs):
-        if not diff:
-            sys.exit(f"接入提交缺少 {path} 的补丁。")
-        if apply_patch(diff, "--check", "--reverse", check=False, quiet=True).returncode:
-            pending.append(diff)
+    for path in PORT_FILES:
+        actual = DEVICE / path
+        if actual.is_file() and hashlib.sha256(actual.read_bytes()).hexdigest() == targets[path]:
+            continue
+        variants = patches[path]
+        if actual.is_file() and (b"" in variants or any(
+                apply_patch(diff, "--reverse", "--check", check=False, quiet=True).returncode == 0
+                for diff in variants if diff)):
+            continue
+        patch = next((diff for diff in variants if diff and
+                      apply_patch(diff, "--check", check=False, quiet=True).returncode == 0), None)
+        if patch:
+            pending.append(patch)
+        elif path in DOC_FILES:
+            print(f"保留本机说明文件状态：{actual}", flush=True)
+        else:
+            sys.exit(f"{actual} 与 407 和旧 OSS 接入版本均有冲突，请保留本地改动并核对该文件。")
     patch = b"".join(pending)
     if patch:
         apply_patch(patch, "--check")
-    return patch, json.loads(deps_file.read_bytes() if deps_file.exists() else deps)
+    return patch, deps
 
 
 def apply_patch(data, *options, check=True, quiet=False):
@@ -71,7 +95,7 @@ def apply_patch(data, *options, check=True, quiet=False):
 def kernel_projects(deps):
     selected = []
     for name in ("sm8850", "sm8850-modules", "sm8850-devicetrees"):
-        path = "kernel/xiaomi/" + name
+        path = str(KERNEL_PARENT / name)
         matches = [d for d in deps if d.get("target_path") == path]
         if len(matches) != 1:
             raise ValueError(f"设备依赖清单应包含一条 {path} 记录。")
@@ -175,9 +199,13 @@ def main():
     patch, deps = device_inputs()
     deps = kernel_projects(deps)
     projects, remotes = manifest_projects()
+    print(f"17U 内核目录：{KERNEL_PARENT}/", flush=True)
     entries, sync, plain = [], [], []
     for d in deps:
         path = Path(d["target_path"])
+        shared = KERNEL_PARENT.parent / path.name
+        if path.resolve() == shared.resolve():
+            sys.exit(f"{path} 和公共路径 {shared} 指向同一目录。请核对 17U 独立目录的符号链接。")
         pin, name, branch = d["revision"], d["repository"], d["branch"]
         project = projects.get(str(path))
         if project:
@@ -213,7 +241,7 @@ def main():
             sys.exit(f'{d["target_path"]} 实际为 {actual}，目标为 {d["revision"]}。')
     if patch:
         apply_patch(patch)
-        print("407 设备树已应用本次内核接入改动。")
+        print("407 设备树已接入 17U 独立内核目录。")
     print("nezha OSS 就绪：三个仓库的 HEAD 均与设备清单一致。")
 
 

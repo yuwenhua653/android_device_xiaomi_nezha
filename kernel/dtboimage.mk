@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 # Build the overlay table and the merged vendor_boot base trees together.
-nezha_dts_dir := kernel/xiaomi/sm8850-devicetrees
+nezha_dts_dir := $(TARGET_KERNEL_SOURCE)-devicetrees
 nezha_dt_module_dir := $(TARGET_KERNEL_EXT_MODULE_ROOT)/qcom/opensource
 nezha_dt_includes := $(TARGET_KERNEL_SOURCE)/include/dt-bindings \
     $(nezha_dts_dir)/bindings $(nezha_dts_dir)/qcom \

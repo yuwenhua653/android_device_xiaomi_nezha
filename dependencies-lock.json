@@ -74,7 +74,7 @@
   "kernel_source": {
     "default": true,
     "dependencies": "evolution.dependencies",
-    "configuration": "kernel/xiaomi/sm8850/android/nezha-native"
+    "configuration": "kernel/xiaomi/nezha/sm8850/android/nezha-native"
   },
   "kernel_prebuilt": {
     "selection": "TARGET_FORCE_PREBUILT_KERNEL=true",

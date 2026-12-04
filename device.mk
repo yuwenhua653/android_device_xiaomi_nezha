@@ -7,7 +7,7 @@ LOCAL_PATH := device/xiaomi/nezha
 $(call inherit-product, vendor/xiaomi/nezha/nezha-vendor.mk)
 
 ifeq ($(strip $(TARGET_FORCE_PREBUILT_KERNEL)),)
-$(call inherit-product, kernel/xiaomi/sm8850/android/nezha-native/device.mk)
+$(call inherit-product, kernel/xiaomi/nezha/sm8850/android/nezha-native/device.mk)
 endif
 PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
 
