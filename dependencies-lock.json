@@ -71,7 +71,13 @@
       }
     }
   },
+  "kernel_source": {
+    "default": true,
+    "dependencies": "evolution.dependencies",
+    "configuration": "kernel/xiaomi/sm8850/android/nezha-native"
+  },
   "kernel_prebuilt": {
+    "selection": "TARGET_FORCE_PREBUILT_KERNEL=true",
     "origin": "nezha-ota_full-OS4.0.7.0.XPACNXM-user-17.0-5d0985edfa.zip",
     "ota_md5": "5d0985edfa844d226ed595df9590bbde",
     "path": "device/xiaomi/nezha-kernel",

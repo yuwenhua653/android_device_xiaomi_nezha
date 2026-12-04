@@ -1,17 +1,33 @@
-# nezha — Evolution X cnb 适配 v0.4
+# Xiaomi 17 Ultra（nezha）
 
-面向用户提供的 evolution-manifest.xml 固定基线。当前为试编译版本，未全量编译、未实机验证。
+本设备树用于 Evolution X 的 `lineage_nezha` 产品，配套底包为国行 `OS4.0.7.0.XPACNXM`。这一版类原生系统已用 407 预编译内核开机。默认构建从源码生成 6.12.118 内核、设备树和内核模块。
 
-- 保留 lineage_nezha 产品名称及 vendor/lineage/config/common_full_phone.mk：这是该 Evolution X 版本实际使用的入口。
-- 保留 TARGET_NO_KERNEL_OVERRIDE=true 和原厂预编译 kernel、DTB、DTBO、模块配置。
-- TARGET_KERNEL_SOURCE 指向独立的 device/xiaomi/nezha-headers；这里是候选已导出 UAPI 头文件及导出包装器，不是完整内核源码。
-- common 继续使用 8c56273 基线上的 stock307 专用补丁；hardware/xiaomi 在用户 Evolution X 530376e 基线上只打必要补丁，保留其新增模块。
-- 使用用户现有 ff6589c6 版本 extract-utils；两套清单解析兼容性已检查。
+## 同步源码
 
-安装、提取和编译步骤见适配包根 README.md。baseline-lock.json 记录精确来源。v0.3 的文件清单及证据继续保留；历史 README 不代表当前完成状态。
+设备仓库使用 `nazha` 分支。根目录的 `evolution.dependencies` 记录三个内核仓库的版本和安装位置。已有设备树登记在 local manifest 中时，在 ROM 根目录执行：
 
-候选头文件来自 myron，内核二进制和模块仍全部来自 nezha 307。仅证明导出/构建接入方式可行，不能证明 ioctl、结构体布局或厂商驱动 ABI 相同。不要以此重编原厂 .ko。
+```sh
+python3 vendor/lineage/build/tools/roomservice.py lineage_nezha true
+```
 
-当前未选用 libudfps_extension.xiaomi；候选显示头文件没有它使用的 FOD_PRESSED_LAYER_ZORDER。没有为了消除潜在报错而猜测添加这个宏。若后续构建选择该模块，应检查真实依赖和驱动接口。
+如果同一工作区也编译 myron，请先检查 local manifest 中这三个路径使用的 revision。roomservice 会沿用已经登记的同名路径。要保留另一台机型的 checkout，可在独立的 nezha 工作区编译。
 
-完整 Android 构建、blob fixup 执行、ELF 符号、VINTF、SELinux 和实机功能均仍待验证。原有分区大小、指纹几何及 Android 16→17 ABI 适配限制仍存在。
+如果 407 设备目录是直接复制到 ROM 的，并未登记在 local manifest，先把本仓库的这次改动应用到该目录，再在 local manifest 按 `evolution.dependencies` 登记三个内核项目，使用其中的路径和 revision 执行 `repo sync`。
+
+## 编译内核分区
+
+在原来成功构建 407 的 ROM 环境里，用同一个 release 执行 `lunch`。源码构建使用独立的绝对输出路径。下面的 `cp2a` 请按该 ROM 实际使用的 release 填写。
+
+```sh
+unset TARGET_FORCE_PREBUILT_KERNEL OUT_DIR_COMMON_BASE
+export OUT_DIR="$PWD/out_nezha_oss"
+source build/envsetup.sh
+lunch lineage_nezha-cp2a-userdebug
+m -j4 bootimage vendorbootimage dtboimage system_dlkmimage vendor_dlkmimage
+```
+
+产物在 `$OUT_DIR/target/product/nezha/`。启动镜像取本次内核的 `Image`，v4 `vendor_boot.img` 使用同一次设备树编译的 12 个合并基树，`dtbo.img` 依次打入 SG/Whale 和 Canoe 两个板级覆盖。首阶段、recovery 和两个 DLKM 使用配套模块清单。两套 DLKM 使用 EROFS。
+
+## 回到已开机的 407 基线
+
+保留已上传的 `device/xiaomi/nezha-kernel` 和 `device/xiaomi/nezha-headers`。在 `lunch` 前设置 `export TARGET_FORCE_PREBUILT_KERNEL=true` 并选用原来的 407 输出目录，即可用同一产品重建原厂内核、DTB、DTBO 和模块的组合。下次切回源码时先执行 `unset TARGET_FORCE_PREBUILT_KERNEL`。

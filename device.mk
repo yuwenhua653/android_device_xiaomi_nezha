@@ -5,6 +5,10 @@ LOCAL_PATH := device/xiaomi/nezha
 
 # C2: Extract the device blobs from the exact stock407 package.
 $(call inherit-product, vendor/xiaomi/nezha/nezha-vendor.mk)
+
+ifeq ($(strip $(TARGET_FORCE_PREBUILT_KERNEL)),)
+$(call inherit-product, kernel/xiaomi/sm8850/android/nezha-native/device.mk)
+endif
 PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
 
 # Bridge the stock307 WFD framework interfaces.

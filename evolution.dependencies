@@ -1,0 +1,23 @@
+[
+  {
+    "repository": "yuwenhua653/android_kernel_xiaomi_sm8850",
+    "target_path": "kernel/xiaomi/sm8850",
+    "remote": "github",
+    "branch": "nazha",
+    "revision": "acf49b2af5d6d3c5ef66fabafd9e51469849771f"
+  },
+  {
+    "repository": "yuwenhua653/android_kernel_xiaomi_sm8850-modules",
+    "target_path": "kernel/xiaomi/sm8850-modules",
+    "remote": "github",
+    "branch": "nazha",
+    "revision": "43b49f3df1950f1cd264ead6ff9cd9397604ea7a"
+  },
+  {
+    "repository": "yuwenhua653/android_kernel_xiaomi_sm8850-devicetrees",
+    "target_path": "kernel/xiaomi/sm8850-devicetrees",
+    "remote": "github",
+    "branch": "nazha",
+    "revision": "d5619873a3c8818255ce9b73150d015b8a43df16"
+  }
+]
