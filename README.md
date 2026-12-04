@@ -4,15 +4,21 @@
 
 ## 同步源码
 
-设备仓库使用 `nazha` 分支。根目录的 `evolution.dependencies` 记录三个内核仓库的版本和安装位置。已有设备树登记在 local manifest 中时，在 ROM 根目录执行：
+设备仓库使用 `nazha` 分支。`evolution.dependencies` 记录三个内核仓库的路径和固定版本。在已编过 407 的 ROM 根目录运行：
 
 ```sh
-python3 vendor/lineage/build/tools/roomservice.py lineage_nezha true
+python3 device/xiaomi/nezha/tools/sync-oss-kernel.py
 ```
 
-如果同一工作区也编译 myron，请先检查 local manifest 中这三个路径使用的 revision。roomservice 会沿用已经登记的同名路径。要保留另一台机型的 checkout，可在独立的 nezha 工作区编译。
+工具直接读取设备目录，并检查 `repo manifest` 的合并结果。缺少的内核项目会登记到 `.repo/local_manifests/zz-nezha-oss-kernel.xml`，随后仅同步所需项目并核对三个 HEAD。已有 myron 映射或有冲突的工作树会显示具体路径。
 
-如果 407 设备目录是直接复制到 ROM 的，并未登记在 local manifest，先把本仓库的这次改动应用到该目录，再在 local manifest 按 `evolution.dependencies` 登记三个内核项目，使用其中的路径和 revision 执行 `repo sync`。
+如果本地仍是上传时的 407 设备树，可从临时 checkout 运行同一个工具。它先检查接入补丁能否应用，核对内核版本后再更新本地的六个构建文件。其他设备改动保留在原目录。
+
+```sh
+src=$(mktemp -d)
+git clone --depth=3 --branch nazha https://github.com/yuwenhua653/android_device_xiaomi_nezha.git "$src" &&
+    python3 "$src/tools/sync-oss-kernel.py"
+```
 
 ## 编译内核分区
 
