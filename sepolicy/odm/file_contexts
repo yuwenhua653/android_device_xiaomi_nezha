@@ -1,0 +1,1 @@
+/sys/class/qcom-haptics/mi_f0_check u:object_r:vendor_sysfs_haptics:s0

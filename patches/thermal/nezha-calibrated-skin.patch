@@ -1,0 +1,32 @@
+--- a/thermalConfig.cpp
++++ b/thermalConfig.cpp
+@@ -34,6 +34,7 @@
+ 
+ #include <unordered_map>
+ #include <android-base/logging.h>
++#include <android-base/properties.h>
+ #include <aidl/android/hardware/thermal/BnThermal.h>
+ 
+ #include "thermalData.h"
+@@ -4964,6 +4965,21 @@
+ 			return;
+ 		}
+ 		thermalConfig = add_target_config(soc_id, hwPlatform, limitp, it->second);
++		if (soc_id == 660 &&
++		    ::android::base::GetProperty("ro.product.vendor.device", "") == "nezha") {
++			for (auto& cfg : thermalConfig) {
++				if (cfg.type != TemperatureType::SKIN ||
++				    cfg.sensor_list != std::vector<std::string>{"sys-therm-0"})
++					continue;
++				// mi_thermald already applies the Nezha factory model.
++				cfg.sensor_list = {"mi-board-skin"};
++				cfg.virtual_sensor_flag = false;
++				cfg.no_trip_set = true;
++				cfg.vs_sensor_list.clear();
++				cfg.weight_list.clear();
++				cfg.trip_sensor_list.clear();
++			}
++		}
+ 
+ 		for (it_vec = thermalConfig.begin();
+ 				it_vec != thermalConfig.end(); it_vec++) {

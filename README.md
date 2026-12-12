@@ -19,8 +19,32 @@
 | Front Camera | 50 MP, 21 mm, f/2.2, autofocus |
 | Release Date | December 2025 (China) |
 
-[Full specifications](https://www.mi.com/prod/xiaomi-17-ultra/specs) · [SM8850 common tree and build instructions](https://github.com/yuwenhua653/android_device_xiaomi_sm8850-common/tree/nazha#xiaomi-17-ultra-nezha)
+[Full specifications](https://www.mi.com/prod/xiaomi-17-ultra/specs) · [SM8850 common tree and build instructions](https://github.com/yuwenhua653/android_device_xiaomi_sm8850-common/tree/lineage-24.0#xiaomi-17-ultra-nezha)
 
 ## Device Picture
 
 [![Xiaomi 17 Ultra](https://i02.appmifile.com/809_operator_sg/07/02/2026/befa336850fc137b9a0bb3fabcfca3f5.png)](https://www.mi.com/prod/xiaomi-17-ultra)
+
+## Nezha 407 UWB and thermal inputs
+
+Refresh the proprietary files with `extract-files.py` using a complete
+`OS4.0.7.0.XPACNXM` dump. Include both `odm` and `vendor` from the same
+build. The extractor checks both UWB inputs and gives the matching
+libbase provider a private name in ODM. From the Android source root,
+refresh only the device vendor tree with the command below. Replace
+`/path/to/407` with the directory containing both partitions.
+
+```sh
+(cd device/xiaomi/nezha && ./extract-files.py --only-target /path/to/407)
+```
+
+The [thermal HAL patch](patches/thermal/nezha-calibrated-skin.patch) uses
+the calibrated `mi-board-skin` sensor on Nezha. Apply it once to the
+separate thermal project from the Android source root before building
+the vendor image. Skip it if the HAL already includes this change.
+
+```sh
+patch_file="$PWD/device/xiaomi/nezha/patches/thermal/nezha-calibrated-skin.patch"
+git -C hardware/qcom-caf/thermal apply --check "$patch_file" &&
+    git -C hardware/qcom-caf/thermal apply "$patch_file"
+```

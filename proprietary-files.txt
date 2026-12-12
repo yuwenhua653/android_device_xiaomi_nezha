@@ -2758,3 +2758,15 @@ odm/lib64/camera/qfdserviceconfig.bin;SYMLINK=vendor/lib64/camera/qfdserviceconf
 odm/lib64/libqfdadapter.so
 odm/lib64/libqfdservice.so
 odm/lib64/libpendant_wrapper.so
+
+# UWB
+odm/bin/hw/android.hardware.uwb@service-qti
+odm/etc/init/android.hardware.uwbhal-qti.rc
+odm/etc/permissions/android.hardware.uwb.xml
+odm/etc/vintf/manifest/uwbhal-saidl.xml
+odm/lib64/android.hardware.uwb@impl-qti.so
+vendor/lib64/libbase.so:odm/lib64/libuwbb.so
+
+# Thermal
+vendor/etc/thermal-map.conf
+vendor/etc/thermald-devices.conf

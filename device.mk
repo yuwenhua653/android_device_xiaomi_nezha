@@ -37,6 +37,9 @@ PRODUCT_PRODUCT_PROPERTIES += \
 PRODUCT_PACKAGES += \
     vendor.qti.hardware.display.composer3-V4-ndk.vendor
 
+# UWB
+PRODUCT_PACKAGES += android.hardware.uwb-V1-ndk.vendor
+
 # Runtime overlays
 PRODUCT_PACKAGES += \
     NezhaUdfpsVisualOverlay

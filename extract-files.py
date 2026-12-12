@@ -169,6 +169,16 @@ def load_camera_fixup():
     return helper.mcx_fixup
 
 
+def load_uwb_fixup():
+    spec = spec_from_file_location(
+        'nezha_uwb_407',
+        Path(__file__).with_name('nezha_uwb_407.py'),
+    )
+    helper = module_from_spec(spec)
+    spec.loader.exec_module(helper)
+    return helper.fix_extracted
+
+
 def device_blob_fixups(fixups):
     # Fixups are keyed by the destination path after any blob renames.
     destinations = {
@@ -189,6 +199,14 @@ def device_blob_fixups(fixups):
     if chi in selected:
         raise RuntimeError('MCX R2: odm CHI already has another fixup')
     selected[chi] = blob_fixup().call(load_camera_fixup(), need_tmp_dir=False)
+    # The 407 service needs the matching libbase fmt ABI. Keep it private
+    # to UWB, leaving the shared vendor libbase and camera fixups intact.
+    uwb_paths = ('odm/lib64/android.hardware.uwb@impl-qti.so', 'odm/lib64/libuwbb.so')
+    uwb_fixup = load_uwb_fixup()
+    for path in uwb_paths:
+        if path not in destinations or path in selected:
+            raise RuntimeError(f'Unexpected 407 UWB fixup destination: {path}')
+        selected[path] = blob_fixup().call(uwb_fixup, need_tmp_dir=False)
     return selected
 
 
