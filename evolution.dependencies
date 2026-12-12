@@ -6,6 +6,12 @@
     "branch": "lineage-24.0"
   },
   {
+    "repository": "yuwenhua653/android_vendor_xiaomi_sm8850-common",
+    "target_path": "vendor/xiaomi/sm8850-common",
+    "branch": "lineage-24.0",
+    "remote": "github-non-los"
+  },
+  {
     "repository": "yuwenhua653/android_kernel_xiaomi_sm8850",
     "target_path": "kernel/xiaomi/sm8850",
     "remote": "github",
@@ -22,5 +28,17 @@
     "target_path": "kernel/xiaomi/sm8850-devicetrees",
     "remote": "github",
     "branch": "lineage-24.0"
+  },
+  {
+    "repository": "yuwenhua653/android_vendor_xiaomi_nezha",
+    "target_path": "vendor/xiaomi/nezha",
+    "remote": "github-non-los",
+    "branch": "nazha"
+  },
+  {
+    "repository": "yuwenhua653/android_vendor_xiaomi_nezha-miuicamera",
+    "target_path": "vendor/xiaomi/nezha-miuicamera",
+    "remote": "github-non-los",
+    "branch": "nazha"
   }
 ]

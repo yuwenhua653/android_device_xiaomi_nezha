@@ -32,7 +32,7 @@ namespace_imports = [
     'hardware/xiaomi',
     'vendor/qcom/opensource/commonsys-intf/display',
     'vendor/qcom/opensource/dataservices',
-    'vendor/xiaomi/sm8850-common',
+    'vendor/xiaomi/sm8850-common/profiles/nezha',
 ]
 
 lib_fixups: lib_fixups_user_type = {
