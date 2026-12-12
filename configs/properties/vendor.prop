@@ -1,0 +1,10 @@
+# Fingerprint
+persist.vendor.fingerprint.type=udfps
+persist.vendor.fingerprint.sensor_location=596|1984|74
+ro.hardware.fp.fod.touch.ctl.version=2.0
+ro.hardware.fp.fod=true
+ro.hardware.fp.fod.c=true
+persist.vendor.sys.fp.fod.location.X_Y=522,1910
+persist.vendor.sys.fp.fod.size.width_height=148,148
+persist.vendor.sys.fp.fod.us.target=509,1936,690,2135
+persist.vendor.sys.fp.fod.delay.fingerdown.ms=20

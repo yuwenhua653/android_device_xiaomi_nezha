@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: Apache-2.0
+
+prebuilt_etc {
+    name: "fstab.nezha",
+    src: "fstab.qcom",
+    filename: "fstab.qcom",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.nezha.rc",
+    src: "init.nezha.rc",
+    sub_dir: "init",
+    vendor: true,
+}

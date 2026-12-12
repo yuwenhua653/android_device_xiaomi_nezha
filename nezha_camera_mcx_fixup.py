@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C1/C2: Port the stock307 MCX lookup fix to the exact stock407 blob, guarded by whole-file SHA-256.
+"""Apply the MCX lookup fix to the verified OS4.0.7.0 CHI library.
 
 Only odm/lib64/hw/com.qti.chi.override.so from stock407 is supported.
 The shorter lookup pattern retains the dot boundary without changing the

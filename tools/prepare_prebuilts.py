@@ -16,7 +16,7 @@ p.add_argument('output', type=Path, help='New directory for nezha-kernel inputs'
 a = p.parse_args()
 images, output = a.images.resolve(), a.output.resolve()
 base = Path(__file__).resolve().parents[1]
-expected = json.loads((base/'evidence/stock407/image-sha256.json').read_text())
+expected = json.loads((base/'tools/stock407-sha256.json').read_text())
 names = ['boot.img', 'init_boot.img', 'vendor_boot.img', 'dtbo.img',
          'system_dlkm.img', 'vendor_dlkm.img']
 if output.exists():
@@ -50,7 +50,7 @@ with tempfile.TemporaryDirectory(prefix='nezha-prebuilts-', dir=output.parent) a
         if not list(modules.rglob('*.ko')) or not list(modules.rglob('modules.load')):
             raise RuntimeError(f'{name}: module extraction was incomplete')
         shutil.copytree(modules, result/name, symlinks=True)
-    # C2/C3: Counts measured from this exact stock407 package; flatten duplicates excluded.
+    # Module counts exclude duplicate files in flatten/.
     for folder, count in [('vendor_ramdisk', 471), ('vendor_dlkm', 404), ('system_dlkm', 103)]:
         found = len(list((result/folder).rglob('*.ko')))
         if found != count:

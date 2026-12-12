@@ -1,10 +1,11 @@
-# Xiaomi 17 Ultra OS3.0.307.0.WPACNXM.
-# Selection: platform device seeds + stock hardware directories + vendor/odm ELF dependency closure.
-# Paths verified; complete runtime/VINTF/linker compatibility is not yet established.
+# Xiaomi 17 Ultra (nezha) - OS4.0.7.0.XPACNXM
 
+# ODM services and utilities
 odm/bin/hw/android.hardware.nfc-service-st
 odm/bin/hw/misensor_camera
 odm/bin/toucheventcheck
+
+# Audio calibration
 odm/etc/acdbdata/Mi/Ext_AiOff_fixed.eai
 odm/etc/acdbdata/Mi/Ext_fixed_v5.eai
 odm/etc/acdbdata/Mi/HLCNet_USB_sett7_0016_2000.eai
@@ -23,6 +24,8 @@ odm/etc/acdbdata/Mi/hs_fuse2_8850.eai
 odm/etc/acdbdata/Mi/model924_eai_int8_8850.eai
 odm/etc/acdbdata/Mi/model9414_eai_int8_8850.eai
 odm/etc/acdbdata/Mi/model_eai_int8_8850_970k_AIoff.eai
+
+# Audio configuration
 odm/etc/audio/RES1K.wav
 odm/etc/audio/audio_effects_config.json
 odm/etc/audio/audio_lowpower_app_list.xml
@@ -50,6 +53,8 @@ odm/etc/audio/test.wav
 odm/etc/audio/tiantong_rx.wav
 odm/etc/audio/top_spk.wav
 odm/etc/audio/top_spk_hp.wav
+
+# Camera configuration and tuning
 odm/etc/camera/AICON_OD_NONPORTRAIT.minn
 odm/etc/camera/AIGesture/buling_1s.png
 odm/etc/camera/AIGesture/buling_2s.png
@@ -960,8 +965,12 @@ odm/etc/camera/xiaomismartaeconfig.json
 odm/etc/camera/xmdevcamrfcfg.json
 odm/etc/camera/xmi_slmt_4x_1080p.dlc
 odm/etc/camera/xmi_slmt_4x_720p.dlc
+
+# Device configuration
 odm/etc/cit_param_config.json
 odm/etc/df_default.xml
+
+# Display calibration
 odm/etc/display/B_Com_Gary_Gain.csv
 odm/etc/display/B_Com_Gary_Gain_mdss_dsi_p1_42_02_0a_prim_dsc_cmd.csv
 odm/etc/display/B_Com_Gary_Gain_mdss_dsi_p1_42_0d_0b_prim_dsc_cmd.csv
@@ -978,11 +987,17 @@ odm/etc/display/mdss_dsi_p1_42_02_0a_prim_dsc_cmd_bl.json
 odm/etc/display/mdss_dsi_p1_42_0d_0b_prim_dsc_cmd_bl.json
 odm/etc/display/qdcm_calib_data_xiaomi_p1_42_02_0a_prim_cmd_mode_dsc_dsi_panel.json
 odm/etc/display/qdcm_calib_data_xiaomi_p1_42_0d_0b_prim_cmd_mode_dsc_dsi_panel.json
+
+# Dolby
 odm/etc/dolby/dax-default-spatializer.xml
 odm/etc/dolby/dax-default.xml
+
+# NFC
 odm/etc/init/nfc-service-st.rc
 odm/etc/libnfc-hal-st.conf
 odm/etc/me_config.xml
+
+# Sensors
 odm/etc/sensors/config/5cm_blue.png
 odm/etc/sensors/config/5cm_gray.png
 odm/etc/sensors/config/5cm_green.png
@@ -1048,7 +1063,11 @@ odm/etc/sensors/config/sns_tilt_to_wake.json
 odm/etc/sensors/config/sns_transport_ppe.json
 odm/etc/sensors/config/sx937x_0.json
 odm/etc/sensors/config/sx937x_reg_0.json
+
+# SurfaceFlinger
 odm/etc/surfaceflinger/dolby_vision.cfg
+
+# Thermal profiles
 odm/etc/thermal-4k.conf
 odm/etc/thermal-arvr.conf
 odm/etc/thermal-backup.conf
@@ -1132,7 +1151,11 @@ odm/etc/thermal-sphone.conf
 odm/etc/thermal-tgame.conf
 odm/etc/thermal-video.conf
 odm/etc/thermal-videochat.conf
+
+# NFC manifest
 odm/etc/vintf/manifest/nfc-service-st.xml
+
+# Firmware
 odm/firmware/0_click_P_RTP.bin
 odm/firmware/101_offlineCountdown_P_RTP.bin
 odm/firmware/102_sceneBombInjury_P_RTP.bin
@@ -1874,6 +1897,8 @@ odm/firmware/synaptics_spi_nezha_00.img
 odm/firmware/synaptics_spi_nezha_01.img
 odm/firmware/tismartpa_driver_tuning.bin
 odm/firmware/water_check.tflite
+
+# DSP libraries
 odm/lib/rfsa/adsp/libaisupernight_cdsp_skel.so
 odm/lib/rfsa/adsp/libaisupernight_ellc_cdsp_skel.so
 odm/lib/rfsa/adsp/libbeauty_render_hexagon_skel.so
@@ -1888,6 +1913,8 @@ odm/lib/rfsa/adsp/libmialgo_snsc_cdsp_skel.so
 odm/lib/rfsa/adsp/libmialgo_supernight_capture_cdsp_skel.so
 odm/lib/rfsa/adsp/libmialgo_tracker_cdsp_skel.so
 odm/lib/rfsa/adsp/libtee_hexagon_skel.so
+
+# Camera calibration
 odm/lib64/bm6a81v04s14n00.sm8845.bin
 odm/lib64/bm6a81v04s14n01.sm8845.bin
 odm/lib64/bm6a81v04s14n02.bin
@@ -1980,6 +2007,8 @@ odm/lib64/bm6a81v08s14n96.bin
 odm/lib64/bm6a81v08s14n97.bin
 odm/lib64/bm6a81v08s14n98.bin
 odm/lib64/bm6a81v08s14n99.bin
+
+# Camera data
 odm/lib64/camera/aon_front_i_1.pb;SYMLINK=vendor/lib64/camera/aon_front_i_1.pb
 odm/lib64/camera/aon_rear_i_2.pb;SYMLINK=vendor/lib64/camera/aon_rear_i_2.pb
 odm/lib64/camera/com.qti.actuator.nezha_ofilm_ovx10500u_ak7316_wide_ii_actuator.so
@@ -2125,6 +2154,8 @@ odm/lib64/camera/zsl/com.xiaomi.zsl.mfnr.so
 odm/lib64/camera/zsl/com.xiaomi.zsl.nightmotion.so
 odm/lib64/camera/zsl/com.xiaomi.zsl.single.so
 odm/lib64/camera/zsl/com.xiaomi.zsl.sr.so
+
+# ODM libraries
 odm/lib64/com.xiaomi.capability.bokeh.adapter.so
 odm/lib64/com.xiaomi.capability.bokeh.so
 odm/lib64/com.xiaomi.jpegop.so
@@ -2239,19 +2270,29 @@ odm/lib64/outconvfiltcoeffcq4x4.bin
 odm/lib64/outconvfiltcoeffqpd4x4.bin
 odm/lib64/rsmc_fw.bin
 odm/lib64/vendor.xiaomi.hardware.framemaster-V1-ndk.so
+
+# Dolby Vision
 odm/vendor/etc/dolby_vision.cfg
 odm/vendor/persist/display/dolby_vision.cfg
+
+# Camera provider
 odm/bin/hw/vendor.qti.camera.provider-service_64
+
+# Vendor scripts and configuration
 vendor/bin/init.kernel.post_boot-memory.sh
 vendor/etc/audio/sku_canoe/mcs_defs_canoe_mtp.xml
 vendor/etc/camera/cameraopt_perf.json
 vendor/etc/camera/cameraopt_vendor.json
+
+# Vibrator effects
 odm/firmware/0_click_P_RTP.bin:vendor/etc/vibrator/effect_0.bin
 odm/firmware/1_doubelClick_P_RTP.bin:vendor/etc/vibrator/effect_1.bin
 odm/firmware/2_tick_P_RTP.bin:vendor/etc/vibrator/effect_2.bin
 odm/firmware/3_thud_P_RTP.bin:vendor/etc/vibrator/effect_3.bin
 odm/firmware/4_pop_P_RTP.bin:vendor/etc/vibrator/effect_4.bin
 odm/firmware/5_heavyClick_P_RTP.bin:vendor/etc/vibrator/effect_5.bin
+
+# DSP runtime dependencies
 vendor/lib/rfsa/adsp/chre_qsh_shim.so
 odm/lib/rfsa/adsp/libCalculator_skel.so
 odm/lib/rfsa/adsp/libQnnHexagonSkel_dspApp.so
@@ -2270,8 +2311,9 @@ vendor/lib/rfsa/adsp/libmi_vvc_lpf_skel.so
 odm/lib/rfsa/adsp/libmialgo_basic_cdsp_skel.so
 odm/lib/rfsa/adsp/libmialgo_rfs_cdsp_skel.so
 odm/lib/rfsa/adsp/libmlawbpostproc_dsp_skel.so
-# Build cameraservice common-V1/device-V3/service-V3 NDK libraries from AOSP.
-# Their frozen interfaces provide vendor variants; keep libcamera2ndk_vendor.so.
+
+# Camera components and plugins
+# Use the AOSP vendor variants of the frozen cameraservice interfaces.
 odm/lib64/camera/camxfl115indices.bin
 odm/lib64/camera/camxfl300v1indices.bin
 odm/lib64/camera/camxfl300v2indices.bin
@@ -2398,6 +2440,8 @@ odm/lib64/camera/fdconfigsecure.bin
 odm/lib64/camera/fdconfigvideo.bin
 odm/lib64/camera/fdconfigvideolite.bin
 odm/lib64/camera/libmicamvendorcustom.so
+
+# Camera libraries
 odm/lib64/camx.device-impl.so
 odm/lib64/camx.provider-impl.so
 odm/lib64/com.qti.camx.chiiqutils.so
@@ -2471,6 +2515,8 @@ odm/lib64/com.xiaomi.stubv1.camx.so
 odm/lib64/com.xiaomi.stubv1.chi.so
 odm/lib64/com.xiaomi.xmdevprotection.tokmd.so
 odm/lib64/com.xiaomi.xmxmessage2center.so
+
+# Hardware modules
 odm/lib64/hw/camera.qcom.core.so;SYMLINK=vendor/lib64/hw/camera.qcom.core.so
 odm/lib64/hw/camera.qcom.sm8850.so
 odm/lib64/hw/camera.qcom.so;SYMLINK=vendor/lib64/hw/camera.qcom.so
@@ -2478,6 +2524,8 @@ odm/lib64/hw/com.qti.chi.offline.so
 odm/lib64/hw/com.qti.chi.override.so;SYMLINK=vendor/lib64/hw/com.qti.chi.override.so
 odm/lib64/immunesystem.db.sqlite3.so
 odm/lib64/libAF.so
+
+# Runtime dependencies
 vendor/lib64/libAIHDIcon.so
 odm/lib64/libDlhookDumpStates.so
 odm/lib64/libGenie.so
@@ -2688,7 +2736,7 @@ odm/lib64/vendor.xiaomi.hardware.postprocservice-V1-impl.so
 odm/lib64/vendor.xiaomi.hardware.postprocservice-V1-ndk.so
 vendor/lib64/vendor.xiaomi.sensor.camera-V1-ndk.so
 
-# C2: New stock407 camera assets and plugin.
+# Additional camera assets and libraries
 odm/etc/camera/af_class_all.minn
 odm/etc/camera/af_class_human.minn
 odm/etc/camera/af_classify.minn
