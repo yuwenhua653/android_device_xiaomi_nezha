@@ -1,3 +1,5 @@
 <resources>
     <dimen name="lock_icon_padding">12px</dimen>
+    <!-- 7270 micrometres at 60.5833 um/px gives a 120 px foreground at native resolution. -->
+    <item name="udfps_icon_size" type="dimen" format="float">7270.0</item>
 </resources>
